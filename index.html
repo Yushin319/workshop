@@ -1,0 +1,1016 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SCM 夢工廠｜完整帶領手冊 V4</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Microsoft JhengHei',Arial,sans-serif;background:#f5f4f0;color:#1a1a18;font-size:14px;line-height:1.6}
+.wrap{max-width:1100px;margin:0 auto;padding:20px 14px}
+h1{font-size:21px;font-weight:600;margin-bottom:3px}
+.subtitle{font-size:12px;color:#73726c;margin-bottom:18px}
+.top-nav{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:20px;border-bottom:2px solid #d3d1c7;padding-bottom:0}
+.tn{font-size:12px;font-weight:600;padding:7px 13px;cursor:pointer;border:none;background:transparent;color:#73726c;border-bottom:3px solid transparent;margin-bottom:-2px;transition:all 0.15s;border-radius:6px 6px 0 0;white-space:nowrap}
+.tn:hover{background:#ebebeb;color:#1a1a18}
+.tn.on{color:#fff;border-bottom-color:transparent}
+.panel{display:none}.panel.on{display:block}
+.sess-hd{border-radius:12px;padding:13px 17px;margin-bottom:14px;display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.sess-hd h2{font-size:16px;font-weight:600;color:#fff;margin-bottom:2px}
+.sess-hd p{font-size:11px;color:rgba(255,255,255,0.85);line-height:1.4}
+.chips{display:flex;gap:4px;flex-wrap:wrap;margin-top:5px}
+.chip{font-size:10px;padding:2px 8px;border-radius:20px;background:rgba(255,255,255,0.2);color:#fff;font-weight:500}
+.tl{display:flex;border-radius:8px;overflow:hidden;border:0.5px solid #d3d1c7;margin-bottom:14px}
+.tls{flex:1;padding:5px 3px;text-align:center;border-right:0.5px solid #d3d1c7}
+.tls:last-child{border-right:none}
+.tls-t{font-size:9px;font-weight:700;margin-bottom:1px}
+.tls-l{font-size:9px;line-height:1.3}
+.pc{border-radius:10px;border:0.5px solid #d3d1c7;overflow:hidden;margin-bottom:7px}
+.pc-hd{padding:9px 13px;display:flex;align-items:center;gap:8px;cursor:pointer;transition:background 0.15s;background:#fff}
+.pc-hd:hover,.pc.op .pc-hd{background:#f5f4f0}
+.pbadge{font-size:10px;font-weight:700;padding:2px 8px;border-radius:20px;flex-shrink:0;white-space:nowrap}
+.ptitle{font-size:13px;font-weight:600;color:#1a1a18;flex:1}
+.psub{font-size:11px;color:#73726c;flex-shrink:0}
+.pchev{font-size:9px;color:#b4b2a9;transition:transform 0.2s;flex-shrink:0}
+.pc.op .pchev{transform:rotate(180deg)}
+.pb{display:none;padding:11px 13px;border-top:0.5px solid #e8e6e0;background:#fff}
+.pc.op .pb{display:block}
+.say{font-size:12px;font-style:italic;padding:7px 10px;border-radius:7px;border-left:3px solid;margin-bottom:8px;line-height:1.8;background:#f9f8f5;color:#5f5e5a}
+.say p{margin:0 0 4px}.say p:last-child{margin:0}
+.say b{font-style:normal;font-weight:600}
+.tips{display:flex;flex-direction:column;gap:3px;margin-bottom:6px}
+.tip{font-size:12px;color:#5f5e5a;line-height:1.6;display:flex;gap:5px;align-items:baseline}
+.tip::before{content:"·";flex-shrink:0;color:#b4b2a9}
+.warn{font-size:11px;padding:5px 9px;border-radius:6px;background:#faece7;color:#993c1d;margin-top:5px;line-height:1.6}
+.osec{margin-top:12px;border-top:1.5px solid #e8e6e0;padding-top:11px}
+.olabel{font-size:10px;font-weight:700;letter-spacing:0.05em;color:#b4b2a9;margin-bottom:8px}
+.og{display:grid;gap:7px}
+.oc{border-radius:10px;overflow:hidden;border:0.5px solid #d3d1c7}
+.och{padding:7px 12px;display:flex;align-items:center;justify-content:space-between}
+.ocht{font-size:12px;font-weight:600;color:#fff}
+.ochb{font-size:10px;padding:1px 6px;border-radius:3px;background:rgba(255,255,255,0.22);color:#fff}
+.ocb{padding:10px 12px;background:#fff;font-size:12px;color:#5f5e5a;line-height:1.65}
+.ocb b{color:#1a1a18;font-weight:500}
+table.st{width:100%;border-collapse:collapse;font-size:11px}
+table.st th{background:#f5f4f0;padding:5px 8px;text-align:left;font-weight:600;color:#73726c;border-bottom:1px solid #d3d1c7;white-space:nowrap}
+table.st td{padding:5px 8px;border-bottom:0.5px solid #eeede8;color:#5f5e5a;line-height:1.5;vertical-align:top}
+table.st tr:last-child td{border-bottom:none}
+table.st td:first-child{color:#1a1a18;font-weight:500}
+.tag{display:inline-block;font-size:9px;padding:1px 5px;border-radius:3px;font-weight:600;margin:1px}
+.ns-wrap{display:flex;flex-direction:column;gap:4px}
+.ns-item{border-radius:7px;padding:7px 10px;border-left:3px solid;background:#f9f8f5;font-size:12px;line-height:1.5}
+.ns-num{font-size:9px;font-weight:700;margin-bottom:2px}
+.cv-wrap{border:1px solid #d3d1c7;border-radius:9px;overflow:hidden}
+.cv-row{display:grid;grid-template-columns:1fr 1fr 1fr;background:#fff}
+@media(max-width:480px){.cv-row{grid-template-columns:1fr}}
+.cv-cell{padding:8px 10px;border-right:0.5px solid #d3d1c7}
+.cv-cell:last-child{border-right:none}
+.cv-num{width:16px;height:16px;border-radius:50%;font-size:9px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-bottom:4px;color:#fff}
+.cv-q{font-size:11px;font-weight:600;color:#1a1a18;margin-bottom:2px}
+.cv-h{font-size:10px;color:#73726c;margin-bottom:4px;line-height:1.4}
+.cv-line{border-bottom:1px solid #d3d1c7;margin-bottom:3px}
+.cv-eg{font-size:10px;color:#1D9E75;font-style:italic;line-height:1.4}
+.cv-foot{border-top:1px solid #d3d1c7;padding:7px 10px;background:#f5f4f0}
+.cv-star{font-size:11px;font-weight:600;color:#1a1a18;margin-bottom:2px}
+.cv-eg2{font-size:10px;color:#1D9E75;font-style:italic}
+.ls{border:1.5px solid #1B3A6B;border-radius:11px;overflow:hidden}
+.ls-hd{background:#1B3A6B;padding:8px 12px;font-size:12px;font-weight:600;color:#fff}
+.ls-core{margin:9px;border-radius:8px;border:2px solid #1D9E75;padding:9px 12px;background:#E1F5EE;text-align:center}
+.ls-core-lbl{font-size:9px;font-weight:700;color:#085041;letter-spacing:0.05em;margin-bottom:4px}
+.ls-sent{font-size:12px;font-weight:500;color:#085041;line-height:1.4}
+.ls-sent::before{content:"◆ ";font-size:9px}
+.ls-funcs{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:6px;margin:0 9px 9px}
+@media(max-width:500px){.ls-funcs{grid-template-columns:1fr 1fr}}
+.ls-fc{border-radius:7px;padding:7px 9px;border:0.5px solid #d3d1c7}
+.ls-fc-n{font-size:11px;font-weight:700;margin-bottom:1px}
+.ls-fc-r{font-size:10px;font-style:italic;line-height:1.3;margin-bottom:3px}
+.ls-fc-v{font-size:10px;line-height:1.5}
+.ls-links{margin:0 9px 9px;display:flex;flex-direction:column;gap:4px}
+.ls-lk{padding:5px 8px;border-radius:6px;font-size:11px;line-height:1.6;display:flex;gap:5px}
+.ls-lk-a{font-weight:700;flex-shrink:0;margin-top:1px}
+.bc-rows{display:flex;flex-direction:column;gap:4px}
+.bc-row{display:flex;gap:7px;align-items:flex-start;padding:7px 9px;border-radius:7px}
+.bc-t{font-size:11px;font-weight:700;width:52px;flex-shrink:0}
+.bc-b{flex:1}
+.bc-title{font-size:12px;font-weight:500;color:#1a1a18;margin-bottom:2px}
+.bc-items{font-size:11px;color:#5f5e5a;line-height:1.6}
+.ai-items{display:flex;flex-direction:column;gap:5px}
+.ai{border-radius:8px;border:0.5px solid #d3d1c7;padding:8px 11px;background:#f9f8f5}
+.ai-t{font-size:12px;font-weight:600;color:#1a1a18;margin-bottom:4px}
+.ai-meta{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px}
+@media(max-width:480px){.ai-meta{grid-template-columns:1fr}}
+.ai-mc{border-radius:5px;padding:4px 7px;background:#fff;border:0.5px solid #d3d1c7}
+.ai-ml{font-size:9px;font-weight:700;color:#b4b2a9;margin-bottom:1px}
+.ai-mv{font-size:11px;color:#1a1a18;font-weight:500}
+.gm{border:1px solid #d3d1c7;border-radius:8px;overflow:hidden}
+.gm-hd{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;background:#f5f4f0;border-bottom:1px solid #d3d1c7}
+.gm-hd div{padding:4px 7px;font-size:10px;font-weight:700;color:#73726c;text-align:center}
+.gm-hd div:first-child{text-align:left}
+.gm-row{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;border-bottom:0.5px solid #eeede8}
+.gm-row:last-child{border-bottom:none}
+.gm-row div{padding:5px 7px;font-size:11px;color:#5f5e5a;display:flex;align-items:center;justify-content:center}
+.gm-row div:first-child{justify-content:flex-start;color:#1a1a18;font-weight:500}
+.fn-mini{display:flex;flex-wrap:wrap;gap:3px;align-items:center;margin:6px 0}
+.fn-box{border-radius:5px;padding:4px 8px;font-size:11px;font-weight:500}
+.fn-arr{font-size:10px;color:#b4b2a9}
+.tc-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+@media(max-width:480px){.tc-grid{grid-template-columns:1fr}}
+.tc-cell{border-radius:9px;padding:9px 11px;border:1px solid #d3d1c7;background:#fff}
+.tc-head{font-size:12px;font-weight:600;color:#1a1a18;margin-bottom:5px;display:flex;align-items:center;gap:5px}
+.tc-items{font-size:11px;color:#5f5e5a;line-height:1.65}
+.tc-note{font-size:10px;margin-top:5px;padding:3px 7px;border-radius:4px;font-style:italic;line-height:1.5}
+.mb-card{border:1.5px solid #888780;border-radius:10px;overflow:hidden}
+.mb-card-hd{background:#888780;padding:8px 12px;display:flex;justify-content:space-between;align-items:center}
+.mb-field{padding:8px 11px;border-top:0.5px solid #d3d1c7;background:#fff}
+.mb-label{font-size:10px;font-weight:700;color:#5F5E5A;margin-bottom:4px}
+.mb-line{border-bottom:1px solid #d3d1c7;margin-bottom:4px;padding-bottom:10px}
+.mb-eg{font-size:10px;color:#888780;font-style:italic;line-height:1.5}
+.cmp-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:7px}
+@media(max-width:460px){.cmp-grid{grid-template-columns:1fr}}
+.cmp-say{font-size:11px;line-height:1.65;padding:8px 10px;border-radius:7px;font-style:italic}
+
+/* ── PREP PAGE ── */
+.prep-sess{margin-bottom:20px}
+.prep-hd{border-radius:10px;padding:10px 14px;margin-bottom:10px;display:flex;align-items:center;gap:10px}
+.prep-hd-icon{font-size:14px}
+.prep-hd-info h3{font-size:14px;font-weight:600;color:#fff;margin-bottom:2px}
+.prep-hd-info p{font-size:11px;color:rgba(255,255,255,0.85)}
+.prep-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+@media(max-width:600px){.prep-grid{grid-template-columns:1fr}}
+.prep-col{border-radius:9px;border:0.5px solid #d3d1c7;overflow:hidden}
+.prep-col-hd{padding:7px 11px;font-size:11px;font-weight:700}
+.prep-col-body{padding:9px 11px;background:#fff;display:flex;flex-direction:column;gap:5px}
+.prep-item{font-size:12px;color:#5f5e5a;line-height:1.6;display:flex;gap:6px;align-items:baseline}
+.prep-item::before{content:"□";flex-shrink:0;color:#d3d1c7;font-size:11px}
+.prep-out-item{font-size:12px;color:#5f5e5a;line-height:1.6;display:flex;gap:6px;align-items:baseline}
+.prep-out-item::before{content:"→";flex-shrink:0;color:#b4b2a9;font-size:10px;margin-top:2px}
+.prep-out-item b{color:#1a1a18;font-weight:500}
+
+/* diff table */
+.dt{width:100%;border-collapse:collapse;font-size:11px}
+.dt th{background:#1B3A6B;color:#fff;padding:6px 9px;text-align:left;font-weight:600}
+.dt td{padding:6px 9px;border-bottom:0.5px solid #d3d1c7;color:#5f5e5a;vertical-align:top;line-height:1.5}
+.dt tr:last-child td{border-bottom:none}
+.dt td:first-child{color:#1a1a18;font-weight:500;white-space:nowrap}
+.dt tr:nth-child(even) td{background:#f9f8f5}
+
+@media(max-width:560px){.fn-mini,.bc-rows,.ai-items,.gm,.tc-grid,.cmp-grid,.og{overflow-x:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>SCM 夢工廠｜完整帶領手冊 V4</h1>
+<p class="subtitle">Pre-A（4小時）+ 場次A（120分）+ B-1 + B-2 + C（120分）· 帶領話術 + 產出具象化 + 每場準備清單</p>
+<div class="top-nav" id="nav"></div>
+<div id="cont"></div>
+</div>
+<script>
+/* ═══════════════════════════════════════════════
+   DATA
+═══════════════════════════════════════════════ */
+var SESS=[
+/* ─── PRE-A ─── */
+{id:'preA',label:'Pre-A 望遠鏡',color:'#C0392B',sub:'八大處級主管 + 資深代表 · 240分（4小時）',
+ chips:['場地可不在辦公室','大主管致詞開場','課前作業取代現場書寫','八大單位全景圖','流程圖從北極星長出來','啟動順序另開主管會議'],
+ tl:[{t:'0–15分',l:'開場+致詞',bg:'#FADBD8',fc:'#C0392B'},{t:'15–40分',l:'啟發性影片',bg:'#FAEEDA',fc:'#BA7517'},{t:'40–70分',l:'期待分享',bg:'#E1F5EE',fc:'#085041'},{t:'70–130分',l:'全景圖設計',bg:'#E8EDF5',fc:'#1B3A6B'},{t:'休息',l:'10分',bg:'#F1EFE8',fc:'#5F5E5A'},{t:'140–200分',l:'流程圖設計',bg:'#E1F5EE',fc:'#085041'},{t:'200–240分',l:'確認+承諾',bg:'#EEEDFE',fc:'#534AB7'}],
+ phases:[
+  {time:'0–15分',title:'開場定錨 + 大主管致詞',sub:'建立重要感與安全感',bb:'#FADBD8',bf:'#C0392B',bc:'#C0392B',
+   says:['【大主管致詞 5分】大主管說明今天這場會議對公司的意義，以及他期待看到的結果。重點是：「我今天是來聽的，不是來給答案的。你們說的每一句話我都想聽到。」','【Facilitator 接 5分】「謝謝。今天做一件事：先把 SCM 最好的未來畫出來，再討論怎麼走到那裡。不討論可不可行，只討論應不應該。」','【阻礙宣告 + Ground Rules 5分】宣告六大思考阻礙，設置待討論區。共同制定今天的規則。'],
+   tips:['大主管致詞事前溝通好重點：不給方向、不說可不可行、只說為什麼這件事重要','待討論區全場可以隨時新增，這是安全閥','Facilitator 接話要快，不讓致詞變成訓話'],
+   warn:'⚠️ 大主管致詞控制在 5 分鐘以內——超過會讓大家切換不回來',out:null},
+  {time:'15–40分',title:'播放啟發性影片',sub:'2–3 部，每部 3–5 分鐘',bb:'#FAEEDA',bf:'#BA7517',bc:'#BA7517',
+   says:['每播完一部影片，問一句：「你最羨慕這個故事裡的哪一件事？30 秒，輪流說。」','Facilitator 把關鍵詞歸類，用大字寫在白板上。','（3 部播完後）「這些關鍵詞，如果 SCM 也能做到，你覺得哪一個改變最大？」'],
+   tips:['影片選擇原則：有真實員工說「工作感覺完全不一樣了」的鏡頭，不是企業宣傳片','建議影片：① Unilever Supply Chain AI（員工視角）② Schneider Electric Digital Transformation ③ 課前作業裡參與者推薦的案例','影片提前下載到本機，不靠現場網路','每人嚴格 30 秒，Facilitator 主動計時，不展開討論'],
+   warn:'⚠️ 最容易跑掉時間，影片總長不超過 15 分鐘，討論不超過 10 分鐘',out:null},
+  {time:'40–55分',title:'各單位說出對自己的期待',sub:'課前作業帶來，現場聚焦分享',bb:'#E1F5EE',bf:'#085041',bc:'#1D9E75',
+   says:['「大家課前作業都填了對自己團隊的期待。現在按單位坐在一起，3 分鐘把你們的回答整理成 2 句話：① 2030 年你的團隊在做什麼？ ② 最期待他們不再做什麼？」','各組代表念出來，Facilitator 把關鍵詞貼到白板各單位欄位。'],
+   tips:['因為課前已填，現場不需要再書寫，只需要整理和分享','每組 1.5 分鐘分享，8 組共 12 分鐘','寫太籠統 → 追問「具體是哪一類工作？一句話說清楚」'],
+   warn:'⚠️ 不是討論時間，是分享時間——說完貼上去就好，不讓每組延伸',out:{type:'preWork'}},
+  {time:'55–70分',title:'說出對彼此的期待',sub:'課前匿名收集 → 現場補充 → 被期待方回應',bb:'#E6F1FB',bf:'#0C447C',bc:'#185FA5',
+   says:['Facilitator 念出課前匿名收集的期待清單（按被期待的單位分組念，只念不評論）。','「有沒有人想補充一句你最希望另一個單位知道的事？」','「現在請被期待的單位代表說一句：我聽到了＿＿。」（只說聽到了，不辯解）','把每個期待用不同顏色便利貼貼到被期待的功能欄位下方。'],
+   tips:['兩種顏色：自己的期待（淺色）+ 別人對你的期待（深色）','有人想辯解 → 「先記下來，填全景圖時一起處理」','課前收集建議在工作坊前兩天截止，讓 Facilitator 有時間整理'],
+   warn:'⚠️ 這環節最容易情緒化，說「說期待，不說對錯」',out:null},
+  {time:'70–130分',title:'SCM 全景圖設計（三層）',sub:'逐層填，全體共同完成',bb:'#E8EDF5',bf:'#1B3A6B',bc:'#1B3A6B',
+   says:['【層 1：SCM 整體北極星 10分】把業界案例關鍵詞 + 期待消滅的工作的底層，提煉 2–3 句狀態描述。每句話全場點頭才算通過。','【追問一（角色是否消失/合併）】「這個功能的工作，2030 年有多少比例是系統在跑、有多少比例還需要人？你在什麼情況下還是不可或缺的？」','【追問二（有沒有新角色）】「有沒有哪個工作現在沒有人在做、但在 2030 年需要有人專門負責？」','【層 2：各功能未來角色 25分】各組代表填本單位欄位，他組可補充，本單位確認才定案。八個單位依序填入。','【層 3：單位間理想合作模式 25分】各組靜默填理想交接卡 5 分鐘。各組念出，Facilitator 比對：雙方一致 → ✅，有出入 → ❓。不討論現況，只討論理想。','【全場確認 5分】「這張圖有沒有哪裡不對？」當場修正，拍照。'],
+   tips:['全景圖不需要完美，方向夠清楚就行','問號不是失敗，是最有價值的發現','Facilitator 不需要懂 SCM，比對是機械式的：A 說的和 B 說的一樣 → ✅；不一樣 → ❓','八個單位填層 2 時，有子單位的（Planning+Logistic / Sourcer+Buyer）讓大單位主管統一代表填，子單位補充'],
+   warn:'⚠️ 時間最容易超。北極星卡住 → 先寫草稿版帶問號繼續往前',out:{type:'landscape'}},
+  {time:'休息 10分',title:'休息',sub:'全景圖完成後',bb:'#F1EFE8',bf:'#5F5E5A',bc:'#888780',
+   says:['全景圖拍照，讓 Facilitator 快速確認問號清單。'],
+   tips:['Facilitator 利用休息時間整理問號清單，休息後帶著全景圖進入流程圖環節'],warn:null,out:null},
+  {time:'140–200分',title:'從北極星推導端對端流程圖',sub:'新增環節 · 願景 → 流程 → 角色分工',bb:'#E1F5EE',bf:'#085041',bc:'#1D9E75',
+   says:['「剛才我們說了 SCM 的北極星。現在我想請大家想像：在這個理想世界裡，一張客戶訂單從進來到完成，這中間會發生什麼事？每個單位會在哪個時刻出現？」','【說出觸發點 5分】「訂單進來的第一秒，在 2030 年的世界裡，誰先知道？系統還是人？」','【各單位說自己的節點 20分】輪流問每個單位：「從這個訂單進來，你的第一個動作是什麼？」Facilitator 把這些動作串成時間軸，畫在白板上。','【標記角色分工 15分】逐節點問：「這個節點是誰主責？誰協作？誰知情？」三種顏色便利貼標記。','【找空白和衝突 10分】看時間軸找三件事：哪個節點沒人認領（空白）、兩個單位都說自己主責（衝突）、理想上應該是系統的節點（Use Case 候選）。','【對照全景圖 5分】「這張流程圖和我們剛才說的北極星，有沒有哪個節點對不上？」對不上的貼問號。'],
+   tips:['節點名稱要是理想世界的說法——「追 PO」→「系統自動追蹤，人判斷例外」','有人說現況 → 「2030 年這個步驟消失了嗎？」','Facilitator 即時在白板上畫，不是事先印好框架','空白節點（沒人認領）= 現在的盲點，衝突節點 = 需要對齊，系統節點 = Use Case 候選'],
+   warn:'⚠️ 彈性環節，視全景圖完成狀況決定深度：時間充裕 → 完整跑五步；全景圖超時 → 只跑前兩步（觸發點+各單位說節點），角色分工留到各工作坊；時間嚴重不足 → 每人一句話「在這個北極星世界裡，你的第一個動作是什麼？」5 分鐘收一張簡易時間軸就夠。',out:{type:'flowdiagram'}},
+  {time:'200–240分',title:'確認 + 承諾 + 收尾',sub:'啟動順序另開主管會議決定',bb:'#EEEDFE',bf:'#534AB7',bc:'#534AB7',
+   says:['【全場確認 5分】把全景圖和流程圖並排，「這兩張圖放在一起，有沒有哪裡不對？有沒有漏掉的？」','【主管承諾 15分】「每位主管完成：確認工作坊參與人員名單，並決定可以開始的時間。」','【說明下一步 5分】「今天產出的全景圖和流程圖，Facilitator 會在 24 小時內整理發給大家。關於哪個單位先展開工作坊，我會在這週內另外安排 30 分鐘的主管會議來決定，Sourcer、Buyer、MRO、Logistics 四個單位的主管參加。」','【收尾 15分】每人一句話：從今天，我帶走最重要的一件事是＿＿。'],
+   tips:['啟動順序刻意不在 30 人的場合決定，避免混亂','主管承諾要有人名和時間點，沒有的 → 「先說一個你現在就能承諾的最小動作」','24 小時內發出：全景圖照片 + 流程圖照片 + 問號清單 + 主管承諾清單'],
+   warn:null,out:{type:'commit'}}
+ ]},
+/* ─── SESSION A ─── */
+{id:'sessA',label:'場次 A',color:'#1D9E75',sub:'各單位各自舉辦 · 120分鐘',
+ chips:['職級在門外','全景圖收尾才拿出來','主管前情提要開場','角色藍圖 → 比對全景圖'],
+ tl:[{t:'0–10分',l:'開場',bg:'#F1EFE8',fc:'#5F5E5A'},{t:'10–30分',l:'類比借鏡',bg:'#E1F5EE',fc:'#085041'},{t:'30–75分',l:'魔法棒北極星',bg:'#EEEDFE',fc:'#3C3489'},{t:'75–90分',l:'角色藍圖',bg:'#FAEEDA',fc:'#633806'},{t:'90–120分',l:'比對全景圖',bg:'#E8EDF5',fc:'#1B3A6B'}],
+ phases:[
+  {time:'0–10分',title:'開場 + 阻礙宣告 + Ground Rules + 主管前情提要',sub:'',bb:'#F1EFE8',bf:'#5F5E5A',bc:'#888780',
+   says:['「今天這個房間做一件事：先把最好的夢畫出來，再討論怎麼實現它。不討論可不可行，只討論應不應該。」','宣告六大思考阻礙，設置待討論區。','「現在一起訂今天的規則——」（讓大家說）','（Ground Rules 完成後）「在開始之前，請＿＿主管說幾句話——一些你覺得大家在發想時可以多想想的脈絡。」','（主管說完後 Facilitator 接）「謝謝。這些是背景脈絡，你們的發想可以超過這些，也可以挑戰這些。」'],
+   tips:['全景圖全程不出現——讓基層員工先自由發散','主管前情提要控制在 3 分鐘以內，是脈絡提示，不是方向指令','Facilitator 接話後立刻繼續往下，不讓前情提要變成討論'],
+   warn:'⚠️ 全景圖最後才拿出來，全程不提',out:{type:'mgr_brief'}},
+  {time:'10–30分',title:'類比借鏡風暴',sub:'打破功能固著',bb:'#E1F5EE',bf:'#085041',bc:'#1D9E75',
+   says:['「哪個產業把類似的工作做得最好？越多越好，不評論，越天馬行空越好。」','（Sourcer）風投管 portfolio / 情報分析師 / LinkedIn Recruiter / 球隊教練','（Buyer）自動化工廠協調員 / 醫院調度主任','（Logistics）航空公司調度中心 / Amazon 物流網絡','（MRO）醫院耗材管理 / 辦公室自動補貨 / SaaS 自動續約'],
+   tips:['記在白板上，魔法棒時可以呼應','目的是打破功能固著，不是要找答案'],warn:null,out:null},
+  {time:'30–75分',title:'魔法棒 → 北極星願景',sub:'Free Write 10分 → 2人 7分 → 4人 8分 → 全體 10分 → Heat Mapping 10分',bb:'#EEEDFE',bf:'#3C3489',bc:'#534AB7',
+   says:['先念解鎖句（Sourcer）：「現有稽核辦法是起點，不是天花板——如果今天重新設計，它應該長什麼樣子？」','魔法棒指令（Sourcer）：「現在是 2030 年。你不再追著供應商要報價、要文件。你對每個供應商的財務、產能、風險都瞭若指掌。你怎麼知道哪個供應商快要出問題了？在這個世界裡，你的一天是什麼樣子？」','（說完立刻說）「請拿紙筆，開始寫。」不解釋指令。','Heat Mapping：每人 3 張圓點，貼在「改變最大」的便利貼上。','（貼紙完成後）「我嘗試把這幾個最有共鳴的畫面整理成三句話——哪裡不對請直接說。」'],
+   tips:['Free Write 時靜默，Facilitator 不說話','Heat Mapping 後提煉 3 句北極星，每句全場點頭才算通過','有人說「稽核辦法不允許」→ 立刻貼待討論區'],
+   warn:'⚠️ 魔法棒只描述「狀態」，不描述「工具」。有人說「AI 幫我做選商」→ 「那個早上你在做什麼？你的感受是什麼？」',out:{type:'northstar'}},
+  {time:'75–90分',title:'收尾：角色藍圖 + 角色宣言',sub:'',bb:'#FAEEDA',bf:'#633806',bc:'#BA7517',
+   says:['（發角色藍圖卡）「在那個 2030 年的世界，你的角色是什麼？填這三格。」','填完後每人念一句角色宣言：「我是讓＿＿的人，讓公司＿＿。」','Facilitator 把每句宣言寫在便利貼貼成一排，全場可見。'],
+   tips:['角色藍圖此時是願景型，模糊沒關係','B-1 流程圖畫完後自然升級為任務型','宣言貼牆，B-1 開頭用'],warn:null,out:{type:'canvas'}},
+  {time:'90–120分',title:'比對全景圖',sub:'新增環節——最後才拿出來，主管在場共同討論',bb:'#E8EDF5',bf:'#1B3A6B',bc:'#1B3A6B',
+   says:['（拿出全景圖，貼到白板）「這是上週主管層共同設計的 SCM 未來藍圖。你們今天完全沒有看過它。」','「我想請大家看一下——你們今天說的北極星和角色宣言，和這張圖有沒有哪裡是一樣的？」（停頓，讓大家找）','（找到 match）「你們沒有看過這張圖，但說的方向和主管層上週畫的幾乎一樣——這代表這個方向是真的，不是主管說了算。」','（有 gap）「這裡有個地方不一樣——你們說的是＿＿，全景圖說的是＿＿。這個差異很有價值，我記下來。」','「有想法要補充嗎？今天的討論有沒有讓你覺得全景圖哪個地方需要調整？」（開放討論，15 分鐘）','（主管說）「我聽到你們說的，有幾個地方讓我驚訝——這是主管層沒想到的。我想帶回去更新全景圖。」','最後 5 分鐘收尾：「每人一句話，帶走今天最重要的一件事。」'],
+   tips:['30 分鐘讓這個比對討論有足夠空間——不是 5 分鐘帶過，是真正的對話','主管要表現出「願意被更新」的姿態，不是解釋全景圖','match 大聲肯定，gap 記錄不評判，都有價值','有重大 gap → 說「這個差異很重要，帶去場次 C 深入討論」'],
+   warn:'⚠️ 主管不能在這裡否定基層的想法，否則場次A 的心理安全感全部毀掉',out:{type:'compare'}}
+ ]},
+/* ─── SESSION B-1 ─── */
+{id:'sessB1',label:'場次 B-1',color:'#185FA5',sub:'各單位各自舉辦 · 120分',
+ chips:['主管前情提要開場','思考小提示卡','主軸投票選情境','萃取流程圖'],
+ tl:[{t:'0–5分',l:'回顧+前情',bg:'#F1EFE8',fc:'#5F5E5A'},{t:'5–15分',l:'主軸投票',bg:'#E1F5EE',fc:'#085041'},{t:'15–65分',l:'故事板',bg:'#E6F1FB',fc:'#0C447C'},{t:'65–80分',l:'Gallery Walk',bg:'#EEEDFE',fc:'#3C3489'},{t:'80–85分',l:'休息',bg:'#F1EFE8',fc:'#5F5E5A'},{t:'85–120分',l:'萃取流程圖',bg:'#FAEEDA',fc:'#633806'}],
+ phases:[
+  {time:'0–5分',title:'回顧北極星 + 角色宣言 + 主管前情提要',sub:'',bb:'#F1EFE8',bf:'#5F5E5A',bc:'#888780',
+   says:['「上次我們說了 2030 年的樣子。今天來設計它的流程——畫完之後，你的角色宣言會在某個節點找到位置。」','（請主管說前情提要）「在開始畫故事板之前，請主管補充幾個流程設計相關的脈絡點。」','Facilitator 接：「謝謝。這些等一下畫故事板時可以放進來考量，但不強制。」','（把思考小提示卡放到每組桌上，不介紹）'],
+   tips:['北極星和宣言全程貼牆','主管前情提要這場聚焦在「流程設計的脈絡」，比場次A 更具體','思考小提示卡放桌上不主動介紹——故事板時讓參與者自由使用','萃取流程圖時才主動拿出來引導'],warn:null,out:{type:'tc_intro'}},
+  {time:'5–15分',title:'主軸投票（取代角色扮演）',sub:'決定故事板情境入口',bb:'#E1F5EE',bf:'#085041',bc:'#1D9E75',
+   says:['「這個單位的工作有幾個主軸——（列出）。每人一張圓點，貼在『這個主軸的改變，對你工作影響最大』的那個。」','「票最多的是今天故事板的起點。不是其他主軸不重要——我們選入口，畫完後你會看到其他主軸也在流程後段出現。」'],
+   tips:['票數平均時選最接近工作起點的主軸（Sourcer → 找廠商）','MRO 保留角色扮演（需要雙視角）'],warn:null,out:null},
+  {time:'15–65分',title:'Design Sprint 故事板',sub:'三組各畫一版，同一情境，50分鐘',bb:'#E6F1FB',bf:'#0C447C',bc:'#185FA5',
+   says:['（Sourcer 情境）「假設選商是 Sourcer 最核心的工作。2030 年，PM 提出新料件需求，到廠商進入合格名冊，這個流程每一步長什麼樣子？」','「畫 6 格：格 1 觸發 / 格 2 資訊呈現★ / 格 3 判斷決策 / 格 4 執行 / 格 5 結果 / 格 6 感受價值★★」','「遇到例外情境 → 標 ⚡，繼續畫主流程，畫完再回來。」','思考小提示卡放桌上，想用就用，不強制。'],
+   tips:['巡場重點：格 2 資訊呈現要夠具體（「廠商資料」不夠，要到「交期達成率+品質不良率+財務健康度」）','格 6 沒人寫 → 「這個流程跑完，你最有成就感的是哪一刻？」','有人畫現況 → 「2030 年，這個步驟消失了嗎？」'],
+   warn:'⚠️ 開始後 10 分鐘巡一圈確認方向正確',out:{type:'storyboard'}},
+  {time:'65–80分',title:'Gallery Walk + 貼紙投票',sub:'',bb:'#EEEDFE',bf:'#3C3489',bc:'#534AB7',
+   says:['「三組故事板貼到牆上，走動閱讀 5 分鐘，不說話。」','「每人 3 張圓點，貼在『這個如果實現了，對你工作改變最大』的格子。可以跨組貼。」','（貼完）「點最多的格子——為什麼這個最有共鳴？」'],
+   tips:['格 2 票最多 → B-2 的介面設計題目','走動很重要，身體移動提升認知投入'],warn:null,out:null},
+  {time:'85–120分',title:'萃取未來流程圖 + 兩層標記 + 思考小提示卡',sub:'Facilitator 畫，參與者說',bb:'#FAEEDA',bf:'#633806',bc:'#BA7517',
+   says:['「把三組故事板點最多的格子整合成一張流程圖。我來畫，你們來說節點。」','（全部節點畫完）「現在標記兩層——」','第一層：「🤖🤝👤 這一步由誰做？全自動 / AI建議人決定 / 純人工？」（所有節點）','第二層：「📊 需要什麼資訊？👥 涉及哪些人？」','（兩層標完，拿出思考小提示卡）「現在用這張卡，逐節點確認有沒有遺漏——」','「角色與權限：這個動作誰能做？有金額或風險門檻嗎？」','「稽核與合規：這步需要被記錄嗎？有稽核辦法規範嗎？」','「資訊與資料：做這個決定需要什麼資訊？誰能看？」','「例外與突發：最常遇到什麼例外？標 ⚡ 主流程畫完再回來。」','格 5 畫完後：「這個廠商進名冊後，下一次你會在什麼情況下再碰到它？」','最後 5 分鐘：「你場次 A 的角色宣言，在這張圖的哪個節點最體現出來？」'],
+   tips:['思考小提示卡此時主動拿出來，逐節點對照','主管前情提要裡的脈絡（如 site 差異）這裡可以呼應：「剛才主管提到 site 差異，這個節點在各 site 稽核要求一樣嗎？」','🚩 現況標記留到場次 C','節點全部畫完再開始標記'],
+   warn:'⚠️ 第二層容易觸發「資料在哪個系統」的技術討論 → 「來源是第二階段的工作，今天只標類型」',out:{type:'flowmap'}}
+ ]},
+/* ─── SESSION B-2 ─── */
+{id:'sessB2',label:'場次 B-2',color:'#0F6E56',sub:'各單位各自舉辦 · 90分',
+ chips:['主管前情提要開場','系統草圖','資料需求清單（三欄）'],
+ tl:[{t:'0–5分',l:'回顧+前情',bg:'#F1EFE8',fc:'#5F5E5A'},{t:'5–30分',l:'暖身第一眼',bg:'#E6F1FB',fc:'#0C447C'},{t:'30–65分',l:'分組畫草圖',bg:'#E1F5EE',fc:'#085041'},{t:'65–80分',l:'Gallery Walk',bg:'#EEEDFE',fc:'#3C3489'},{t:'80–90分',l:'資料需求',bg:'#FAEEDA',fc:'#633806'}],
+ phases:[
+  {time:'0–5分',title:'回顧 B-1 產出 + 主管前情提要',sub:'',bb:'#F1EFE8',bf:'#5F5E5A',bc:'#888780',
+   says:['「上次畫了理想流程圖，標記了每個節點需要什麼資訊。今天要把那些資訊設計成一個介面——長什麼樣子才讓人一眼就能做決定？」','（請主管說前情提要）這場聚焦在「系統設計需要考慮的脈絡」（如：誰會用、在什麼情況下用、有什麼限制）。'],
+   tips:['B-1 流程圖貼牆','主管前情提要這場聚焦在使用者脈絡和系統限制'],warn:null,out:null},
+  {time:'5–30分',title:'暖身：第一眼看到什麼？',sub:'切換到介面思維',bb:'#E6F1FB',bf:'#0C447C',bc:'#185FA5',
+   says:['「個人書寫 5 分鐘——如果系統今天就上線，你明天早上打開它，第一眼最想看到什麼？這個資訊讓你能做什麼決定？」','每人說一句，Facilitator 把相似的歸在一起。'],
+   tips:['有人說「不知道介面長什麼樣」→ 「你現在每天用的 Excel，最常看的那個欄位是什麼？」'],warn:null,out:null},
+  {time:'30–65分',title:'分組畫介面草圖',sub:'紙筆畫，火柴人等級就夠',bb:'#E1F5EE',bf:'#085041',bc:'#1D9E75',
+   says:['「三組，每組畫一個介面草圖——打開這個系統的主畫面長什麼樣？」','「每個區塊標兩件事：① 這裡顯示什麼資訊？ ② 為什麼這個資訊在這裡最重要？」','「主畫面畫完，在旁邊補一句：你最想點進去的區塊，點下去會出現什麼？」'],
+   tips:['巡場重點：每個區塊有沒有標「為什麼重要」','有組在畫現有 SAP → 「2030 年，什麼消失了？什麼新增了？」'],warn:null,out:null},
+  {time:'65–80分',title:'Gallery Walk + 投票元素',sub:'',bb:'#EEEDFE',bf:'#3C3489',bc:'#534AB7',
+   says:['「每人 3 張圓點，貼在『這個設計元素如果在系統裡對我工作最有幫助』的區塊。可以跨組貼。」'],
+   tips:['這次投票的是「設計元素」不是「整個介面」'],warn:null,out:null},
+  {time:'80–90分',title:'整合：資料需求清單',sub:'從草圖反推，只填三欄',bb:'#FAEEDA',bf:'#633806',bc:'#BA7517',
+   says:['「從草圖找出所有資訊元素，每個填三件事：叫什麼名字 / 猜測從哪裡來 / 為什麼需要這個資訊。」','「猜錯沒關係，IT 之後確認。今天不問現在有沒有——那是場次 C 的工作。」'],
+   tips:['只填三欄，不問現況，不限縮思考'],warn:null,out:{type:'datareq'}}
+ ]},
+/* ─── SESSION C ─── */
+{id:'sessC',label:'場次 C',color:'#BA7517',sub:'各單位各自舉辦 · 120分（含 IT 代表）',
+ chips:['IT 全程在場但35分前靜默','魔法棒第二次不能省','QW/LH/MS 大方向分類','細節留給規格工廠'],
+ tl:[{t:'0–5分',l:'回顧',bg:'#F1EFE8',fc:'#5F5E5A'},{t:'5–35分',l:'落差校準',bg:'#FAECE7',fc:'#993C1D'},{t:'35–50分',l:'IT可行性輸入',bg:'#E6F1FB',fc:'#0C447C'},{t:'50–65分',l:'魔法棒II',bg:'#EEEDFE',fc:'#3C3489'},{t:'65–85分',l:'Backcasting',bg:'#E1F5EE',fc:'#085041'},{t:'85–115分',l:'QW/LH/MS',bg:'#FAEEDA',fc:'#633806'},{t:'115–120分',l:'收尾',bg:'#F1EFE8',fc:'#5F5E5A'}],
+ phases:[
+  {time:'0–5分',title:'回顧場次 A + B 產出 + 介紹 IT 代表',sub:'',bb:'#F1EFE8',bf:'#5F5E5A',bc:'#888780',
+   says:['「今天是最後一場。把前三場的產出都擺出來：北極星、未來流程圖、系統草圖。今天做兩件事：面對現實距離，然後決定怎麼走過去——說清楚什麼先做、什麼之後再做。」','「今天也邀請了 IT 代表來。先說明他今天的角色——不是評估可不可行，而是幫我們看清楚技術障礙在哪裡。做不做是我們的決定，IT 幫我們說清楚走哪條路。」'],
+   tips:['三樣產出並排貼牆，全程可見','IT 介紹要輕鬆，避免讓大家覺得「IT 來審查我們」的感覺'],warn:null,out:null},
+  {time:'5–35分',title:'落差校準',sub:'業務單位先標，IT 在場但靜默',bb:'#FAECE7',bf:'#993C1D',bc:'#D85A30',
+   says:['「每個人獨立標記未來流程圖的每個節點——🔴 差距很大 / 🟡 需要準備 / 🟢 接近做到。個人標記 5 分鐘，再比對。」','「紅燈最多的前兩個節點，深入討論：落差是技術問題、資料問題、還是制度問題？」','同時拿出 B-2 資料需求清單：「這些資訊現在有沒有？有 / 沒有 / 有但不即時？」'],
+   tips:['個人先標，再比對——避免從眾效應','這個環節 IT 在場但不說話——讓業務單位先說出自己的感受，不被技術判斷影響','落差類型要區分清楚：技術問題（IT 等一下會說）/ 資料問題（數據不存在）/ 制度問題（規章或組織）'],
+   warn:'⚠️ IT 代表這個環節保持靜默，觀察業務單位覺得哪裡最難——這個觀察對等一下的可行性輸入很有價值',out:{type:'gapmap'}},
+  {time:'35–50分',title:'IT 可行性輸入',sub:'只說障礙，不說做不做',bb:'#E6F1FB',bf:'#0C447C',bc:'#185FA5',
+   says:['（對 IT 代表）「謝謝你一直在聽。現在請你說：看這張流程圖和落差標記，哪些節點你知道有明顯的技術障礙？障礙是什麼性質的？」','（IT 說完後）「這些障礙是無法克服的，還是需要時間和資源的？」','Facilitator 把 IT 的輸入標在流程圖旁邊，用藍色便利貼。'],
+   tips:['IT 只說「障礙是什麼」，不說「這個做不到」——做不做是業務單位決定','技術障礙分兩類：① 現有系統限制（可以新建系統繞過）② 資料根本不存在（需要先建立資料）——兩者差很多','業務單位聽完可以回應，但不是辯論時間，標記起來即可'],
+   warn:'⚠️ 如果 IT 說「這個完全不可行」→ 追問「是現有系統不行，還是技術上根本不存在？」',out:{type:'it_input'}},
+  {time:'50–65分',title:'魔法棒第二次',sub:'從障礙出發 → 拉回目標方向（必做，不能省）',bb:'#EEEDFE',bf:'#3C3489',bc:'#534AB7',
+   says:['「假設這些落差和技術障礙在一年後都已經被解決了。系統已經上線，資料已經整合。你這週最想先做的一件事是什麼？個人書寫 3 分鐘，然後輪流說。」'],
+   tips:['落差校準 + IT 輸入後，思維容易被拉進障礙。這一步把思維拉回北極星方向','省略這步，Backcasting 和 QW/LH/MS 分類從障礙出發，品質大幅下降'],
+   warn:'⚠️ 必做，不能省略',out:null},
+  {time:'65–85分',title:'Backcasting 行動路徑',sub:'3年→1年→3個月，逆向推導',bb:'#E1F5EE',bf:'#085041',bc:'#1D9E75',
+   says:['「從北極星往回推——3 年後，那個世界已經到了，哪些條件需要先到位？」','「1 年後——3 年後的狀態要成立，1 年後需要完成什麼？」','「3 個月後——接下來最重要的一件事是什麼？」','（IT 代表在這裡說話）「這些 3 個月的行動，哪些有明顯的技術前置條件需要先做？」'],
+   tips:['從右往左推（3年→1年→3個月）','每個時間點 2–3 個關鍵行動就夠','3 年太遠了 → 「你希望 3 年後跟現在最大的不同是什麼？從那個不同往回推」','IT 在 3個月層說話，不是在 3年層——避免過早被技術限制框住'],warn:null,out:{type:'backcasting'}},
+  {time:'85–115分',title:'Quick Wins / Lighthouse / Moonshot 分類',sub:'新增環節 · 用落差地圖 + IT 可行性 + Backcasting 三者交叉定位',bb:'#FAEEDA',bf:'#633806',bc:'#BA7517',
+   says:['「現在我們把從 B-1 流程圖🤖節點和 B-2 系統草圖高票區塊提取的 Use Case 分類——用兩個問題：如果實現了，對你工作的影響有多大？技術上有多難、多快能做到？」','（步驟一）把 B-1 的 🤖 節點 + B-2 高票介面區塊，每個寫成一張便利貼（「系統自動完成＿＿」）','（步驟二）每張問兩件事：影響力（參考落差地圖：紅燈=高影響）× 可行性（參考 IT 輸入 + 落差顏色）','（步驟三）貼到 2×2 矩陣白板：右上角=Quick Wins，右下角=Lighthouse，左側=Moonshot','（步驟四）對照 Backcasting：Quick Wins 在 3個月，Lighthouse 在 1年，Moonshot 在 3年——確認對齊','今天只要大方向，不需要精確排序。每個象限有 2–3 個代表性 Use Case，讓大家有共同的方向感。'],
+   tips:['Use Case 命名規則：動詞開頭，說清楚系統做什麼。「廠商財務健康度自動整合」比「財務資料」好','Moonshot 不需要有人認領，只需要確認「這個方向是值得追的」','今天不需要每個 Use Case 的技術規格——那是規格工廠的工作','如果便利貼太多，只取「最有共鳴的前 10 個」來分類'],
+   warn:'⚠️ 細節留給規格工廠：每個 Use Case 的 SIOC / 資料來源規格 / 系統需求文件 / 成本估算，都不在今天討論',out:{type:'qwlhms'}},
+  {time:'115–120分',title:'第一步行動確認 + 收尾',sub:'',bb:'#F1EFE8',bf:'#5F5E5A',bc:'#888780',
+   says:['「Quick Wins 裡最重要的一件事，具體化：誰負責（指定名字）？什麼時候完成（具體日期）？下週一之前的第一個動作是什麼？」','「寫在便利貼上貼出來，拍照，當天發給所有參與者。」','「最後，每人一句話：從這四場工作坊，你帶走最重要的一件事是什麼？」'],
+   tips:['Quick Wins 要有人名和時間點','沒有人認領 → 「這件事如果沒人推動，3 個月後我們會在哪裡？」','會後 24 小時內發出：落差地圖 + QW/LH/MS 矩陣 + Backcasting + 行動清單 + IT 障礙標記','結束後 30 分鐘：拍照、整理、發摘要'],warn:null,out:{type:'actions'}}
+ ]},
+/* ─── UNITS ─── */
+{id:'units',label:'四大單位命題',color:'#1B3A6B',sub:'',chips:[],tl:[],phases:[]}
+];
+
+/* ═══════════════════════════════════════════════
+   PREP DATA
+═══════════════════════════════════════════════ */
+var PREP=[
+{color:'#C0392B',label:'Pre-A 望遠鏡',sub:'全體主管 · 4 小時',
+ outputs:[
+  {name:'SCM 2030 全景圖',desc:'北極星（2–3句）+ 八功能未來角色 + 單位間理想合作模式 + 跨部門合作模式 + 新角色候選（Global Buyer 等）',badge:'核心產出'},
+  {name:'端對端理想流程圖',desc:'訂單觸發→選商→採購→物流→收貨付款，每節點標主責/協作/知情，問號清單（空白/衝突/Use Case 候選）',badge:'視情況深淺'},
+  {name:'主管承諾清單',desc:'Amy H / Kira / Hank 各自確認參與人員名單及開始時間，24 小時內發出',badge:'當天發出'}
+ ],
+ prep:[
+  {done:false,item:'4/3（五）寄發課前作業表單給全體 30 人'},
+  {done:false,item:'4/12（日）截止，整理課前作業回答，按單位分類'},
+  {done:false,item:'確認場地（建議不在辦公室），確認白板/貼牆空間'},
+  {done:false,item:'下載啟發性影片到本機（不靠現場網路），3 部各 3–5 分鐘'},
+  {done:false,item:'準備白板空白框架：① SCM 全景圖三層 ② 跨部門合作白板 ③ 端對端流程圖橫向表格'},
+  {done:false,item:'整理匿名期待清單，按「被期待單位」分類，準備現場念稿'},
+  {done:false,item:'大主管致詞事前溝通，提醒：5 分鐘以內，不給方向，只說為什麼重要'},
+  {done:false,item:'準備理想交接卡（層 3 用，每單位一張）'}
+ ],
+ materials:[
+  {item:'課前作業表單（印製備用 30 份）',category:'文件'},
+  {item:'啟發性影片（本機下載，3 部）',category:'影音'},
+  {item:'理想交接卡（印製，每單位一張）',category:'文件'},
+  {item:'便利貼（至少三種顏色，大量）',category:'耗材'},
+  {item:'圓點貼紙（每人 6 張，三種顏色）',category:'耗材'},
+  {item:'馬克筆（每人一支）',category:'耗材'},
+  {item:'A0 白紙 × 3（全景圖/跨部門合作/流程圖各一張）',category:'耗材'},
+  {item:'相機或手機（全程拍照）',category:'設備'},
+  {item:'計時器或投影片倒數影片',category:'設備'}
+ ]},
+{color:'#1D9E75',label:'場次 A',sub:'各單位各自舉辦 · 120分',
+ outputs:[
+  {name:'北極星願景（3–5句）',desc:'狀態描述，不是功能清單。每句話全場點頭才算通過。貼牆全程可見。',badge:'貼牆'},
+  {name:'角色藍圖',desc:'每人一張，三格：最期待消失的工作 / 只有我能做的判斷 / 最期待新增的工作 + 角色宣言一句話',badge:'每人一張'},
+  {name:'全景圖比對記錄',desc:'Match（大聲肯定）+ Gap（記錄帶去場次C），90–120分最後拿出全景圖進行',badge:'拍照存檔'}
+ ],
+ prep:[
+  {done:false,item:'主管前情提要卡：工作坊前一天填寫，3 分鐘以內念完'},
+  {done:false,item:'確認全景圖輸出（Pre-A 拍照，A3 以上輸出，收尾才拿出來）'},
+  {done:false,item:'準備角色藍圖卡（每人一張）'},
+  {done:false,item:'準備魔法棒指令卡（各單位版本不同，備課用）'},
+  {done:false,item:'待討論區角落設置，貼好標示'},
+  {done:false,item:'全景圖全程不在牆上——收尾才拿出來，不要提前貼出去'}
+ ],
+ materials:[
+  {item:'主管前情提要卡（印製，主管填寫）',category:'文件'},
+  {item:'角色藍圖卡（每人一張）',category:'文件'},
+  {item:'便利貼（Free Write 用）',category:'耗材'},
+  {item:'圓點貼紙（Heat Mapping，每人 3 張）',category:'耗材'},
+  {item:'全景圖輸出（A3 以上，收尾比對用）',category:'文件'},
+  {item:'白板、馬克筆',category:'設備'},
+  {item:'待討論區標示（角落貼好）',category:'設備'}
+ ]},
+{color:'#185FA5',label:'場次 B-1',sub:'各單位各自舉辦 · 120分',
+ outputs:[
+  {name:'三版故事板',desc:'三組各畫一版，格 2 資訊呈現是最重要的格子，直接決定 B-2 的介面設計題目',badge:'拍照存檔'},
+  {name:'未來流程圖（含兩層標記）',desc:'🤖🤝👤（人機分工）+ 📊（需要資訊）👥（涉及人員）+ 📋（稽核需要）⚡（例外），思考小提示卡四維度',badge:'核心產出'},
+  {name:'角色宣言升級版',desc:'場次A 的願景型宣言，對照流程圖找到對應節點後升級為任務型',badge:'貼牆'}
+ ],
+ prep:[
+  {done:false,item:'主管前情提要卡（聚焦流程設計脈絡，比場次A 更具體）'},
+  {done:false,item:'準備思考小提示卡（每組一張，故事板時放桌上不介紹）'},
+  {done:false,item:'準備故事板 6 格空白卡（A3 紙，每組一套）'},
+  {done:false,item:'確認北極星和角色宣言已貼牆'},
+  {done:false,item:'備課：熟悉各單位的故事板情境設定（Sourcer=選商，Buyer=一天工作，Logistics=一批貨旅程，MRO=非例行需求）'}
+ ],
+ materials:[
+  {item:'主管前情提要卡（印製）',category:'文件'},
+  {item:'思考小提示卡（每組一張）',category:'文件'},
+  {item:'故事板 A3 空白紙（每組 2 張）',category:'耗材'},
+  {item:'便利貼、馬克筆',category:'耗材'},
+  {item:'圓點貼紙（Gallery Walk，每人 3 張）',category:'耗材'},
+  {item:'🤖🤝👤 標記說明卡（貼白板旁）',category:'文件'}
+ ]},
+{color:'#0F6E56',label:'場次 B-2',sub:'各單位各自舉辦 · 90分',
+ outputs:[
+  {name:'系統介面草圖（3 組版本）',desc:'每個區塊都有「顯示什麼」和「為什麼重要」。Gallery Walk 點數記錄哪些設計元素最有共鳴。',badge:'拍照存檔'},
+  {name:'資料需求清單（三欄）',desc:'名稱 + 來源猜測 + 需要原因。不問現況，不限縮思考。這是場次C 落差校準的輸入材料。',badge:'輸入場次C'}
+ ],
+ prep:[
+  {done:false,item:'主管前情提要卡（聚焦系統使用者脈絡：誰會用、在什麼情況下用）'},
+  {done:false,item:'把 B-1 流程圖的格 2 資訊清單整理出來（貼牆，作為介面設計輸入）'},
+  {done:false,item:'準備資料需求清單空白表格（三欄）'},
+  {done:false,item:'B-2 不邀請 IT——IT 在場次C 才進來，避免限縮思考'}
+ ],
+ materials:[
+  {item:'主管前情提要卡（印製）',category:'文件'},
+  {item:'B-1 流程圖（貼牆，格 2 資訊清單特別標出）',category:'文件'},
+  {item:'介面草圖 A3 空白紙（每組 2–3 張）',category:'耗材'},
+  {item:'資料需求清單空白表格（每組一份）',category:'文件'},
+  {item:'馬克筆、便利貼',category:'耗材'},
+  {item:'圓點貼紙（Gallery Walk，每人 3 張）',category:'耗材'}
+ ]},
+{color:'#BA7517',label:'場次 C',sub:'各單位各自舉辦 · 120分（含 IT）',
+ outputs:[
+  {name:'落差地圖',desc:'未來流程圖 + 🔴🟡🟢 標記 + IT 藍色標記（技術障礙）。紅燈節點 = 規格工廠優先討論對象。',badge:'核心產出'},
+  {name:'Backcasting 行動路徑',desc:'3年→1年→3個月逆向推導。來自北極星，不是來自障礙（魔法棒第二次不能省）。',badge:'核心產出'},
+  {name:'QW/LH/MS 分類矩陣',desc:'Quick Wins（3個月）/ Lighthouse（1年）/ Moonshot（3年），大方向版。細節留給規格工廠。',badge:'新增產出'},
+  {name:'行動清單',desc:'人名 + 時間點 + 第一步動作。Quick Wins 要有人認領。當天發出。',badge:'當天發出'}
+ ],
+ prep:[
+  {done:false,item:'整理 A+B 三場產出，並排準備好貼牆（北極星 + 未來流程圖 + 系統草圖）'},
+  {done:false,item:'通知 IT 代表全程參加，但落差校準時靜默，35–50 分才說話'},
+  {done:false,item:'事前跟 IT 代表說清楚角色：「說障礙在哪裡，不是說做不做。做不做是業務單位的決定。」'},
+  {done:false,item:'準備 2×2 矩陣白板（QW/LH/MS 分類用）'},
+  {done:false,item:'準備落差標記圓點（三色：紅/黃/綠，每人一套）'},
+  {done:false,item:'把 B-1 流程圖的 🤖 節點 + B-2 高票介面區塊提前整理成便利貼，場次C 分類時直接用'}
+ ],
+ materials:[
+  {item:'場次A 北極星（貼牆）',category:'文件'},
+  {item:'場次B-1 未來流程圖（貼牆）',category:'文件'},
+  {item:'場次B-2 系統草圖和資料需求清單（貼牆）',category:'文件'},
+  {item:'落差標記圓點（三色，每人一套）',category:'耗材'},
+  {item:'IT 標記（藍色便利貼，技術障礙用）',category:'耗材'},
+  {item:'2×2 矩陣白板（QW/LH/MS 分類）',category:'設備'},
+  {item:'Use Case 便利貼（從 B-1🤖節點+B-2高票區塊提前整理）',category:'文件'},
+  {item:'行動清單空白表格（印製，每人一份）',category:'文件'}
+ ]}
+];
+
+/* ═══════════════════════════════════════════════
+   OUTPUT RENDERERS
+═══════════════════════════════════════════════ */
+function renderOut(o,color){
+ if(!o)return'';
+ var h='<div class="osec"><div class="olabel">產出具象化</div>';
+ if(o.type==='preWork'){
+  h+='<div class="oc"><div class="och" style="background:#1D9E75"><span class="ocht">課前作業摘要（現場分享版）</span><span class="ochb">各組整理 2 句話帶來</span></div><div class="ocb">'
+   +'<div class="oc-desc" style="margin-bottom:9px">課前作業已取代現場書寫。各組在現場只需做一件事：把課前填的答案整理成 2 句話，代表來念。</div>'
+   +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:7px">'
+   +'<div style="border-radius:8px;padding:9px 11px;background:#E1F5EE;border-left:3px solid #1D9E75"><div style="font-size:11px;font-weight:600;color:#085041;margin-bottom:4px">句 1：整理自 Q1+Q2</div><div style="font-size:11px;color:#085041;line-height:1.6;font-style:italic">「2030 年，我的團隊在做＿＿，不再做＿＿。」</div></div>'
+   +'<div style="border-radius:8px;padding:9px 11px;background:#E6F1FB;border-left:3px solid #185FA5"><div style="font-size:11px;font-weight:600;color:#0C447C;margin-bottom:4px">句 2：整理自 Q4</div><div style="font-size:11px;color:#0C447C;line-height:1.6;font-style:italic">「我們最不可取代的是＿＿，因為＿＿。」</div></div>'
+   +'</div>'
+   +'<div style="margin-top:8px;font-size:11px;padding:5px 9px;border-radius:6px;background:#FAEEDA;color:#633806">Facilitator 看課前作業時標記：哪幾組寫得很具體可以帶動討論、哪幾組寫得籠統需要現場追問。</div>'
+   +'</div></div>';
+ }
+ if(o.type==='flowdiagram'){
+  h+='<div class="oc"><div class="och" style="background:#1D9E75"><span class="ocht">端對端理想流程圖</span><span class="ochb">新增環節產出</span></div><div class="ocb">'
+   +'<div class="oc-desc" style="margin-bottom:9px">從北極星長出來的流程，不是現況複製。節點名稱是理想世界的說法。</div>'
+   +'<div style="overflow-x:auto"><table class="st" style="min-width:520px"><thead><tr>'
+   +'<th style="background:#1B3A6B;color:#fff;width:80px">角色</th>'
+   +'<th style="background:#1B3A6B;color:#fff">訂單觸發</th>'
+   +'<th style="background:#1B3A6B;color:#fff">選商備料</th>'
+   +'<th style="background:#1B3A6B;color:#fff">採購執行</th>'
+   +'<th style="background:#1B3A6B;color:#fff">物流交付</th>'
+   +'<th style="background:#1B3A6B;color:#fff">收貨付款</th>'
+   +'</tr></thead><tbody>'
+   +'<tr><td style="background:#FAEEDA;font-weight:600;color:#633806;font-size:11px">PM/PMC</td><td><span class="tag" style="background:#FAEEDA;color:#633806">主責：需求提出</span></td><td><span class="tag" style="background:#F1EFE8;color:#5F5E5A">協作：AVL確認</span></td><td style="color:#b4b2a9;font-size:10px;font-style:italic">知情</td><td style="color:#b4b2a9;font-size:10px;font-style:italic">知情</td><td style="color:#b4b2a9;font-size:10px;font-style:italic">知情</td></tr>'
+   +'<tr><td style="background:#E1F5EE;font-weight:600;color:#085041;font-size:11px">Sourcer</td><td><span class="tag" style="background:#F1EFE8;color:#5F5E5A">協作：市場整備</span></td><td><span class="tag" style="background:#E1F5EE;color:#085041">主責：選商評鑑</span></td><td><span class="tag" style="background:#F1EFE8;color:#5F5E5A">協作：替代料</span></td><td style="color:#b4b2a9;font-size:10px;font-style:italic">知情</td><td style="color:#b4b2a9;font-size:10px;font-style:italic">知情</td></tr>'
+   +'<tr><td style="background:#E6F1FB;font-weight:600;color:#0C447C;font-size:11px">Buyer</td><td><span class="tag" style="background:#F1EFE8;color:#5F5E5A">協作：需求確認</span></td><td><span class="tag" style="background:#F1EFE8;color:#5F5E5A">協作：名冊使用</span></td><td><span class="tag" style="background:#E6F1FB;color:#0C447C">主責：PO+例外</span></td><td><span class="tag" style="background:#F1EFE8;color:#5F5E5A">協作：出貨確認</span></td><td><span class="tag" style="background:#F1EFE8;color:#5F5E5A">協作：付款確認</span></td></tr>'
+   +'<tr><td style="background:#FAEEDA;font-weight:600;color:#633806;font-size:11px">Logistics</td><td style="color:#b4b2a9;font-size:10px;font-style:italic">知情</td><td><span class="tag" style="background:#F1EFE8;color:#5F5E5A">協作：物流成本</span></td><td><span class="tag" style="background:#F1EFE8;color:#5F5E5A">協作：出貨計畫</span></td><td><span class="tag" style="background:#FAEEDA;color:#633806">主責：執行+追蹤</span></td><td><span class="tag" style="background:#F1EFE8;color:#5F5E5A">協作：運費核對</span></td></tr>'
+   +'<tr><td style="background:#EEEDFE;font-weight:600;color:#3C3489;font-size:11px">MRO</td><td><span class="tag" style="background:#EEEDFE;color:#3C3489">主責：自動偵測</span></td><td><span class="tag" style="background:#F1EFE8;color:#5F5E5A">協作：合格廠商</span></td><td><span class="tag" style="background:#EEEDFE;color:#3C3489">主責：Agent下單</span></td><td><span class="tag" style="background:#F1EFE8;color:#5F5E5A">協作：到貨確認</span></td><td><span class="tag" style="background:#EEEDFE;color:#3C3489">主責：自動請款</span></td></tr>'
+   +'</tbody></table></div>'
+   +'<div style="margin-top:9px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px">'
+   +'<div style="padding:7px 9px;border-radius:7px;background:#FAECE7;border-left:3px solid #D85A30;font-size:11px;color:#993C1D"><b style="font-weight:600">空白節點</b><br>沒人認領 = 現在的盲點</div>'
+   +'<div style="padding:7px 9px;border-radius:7px;background:#FAEEDA;border-left:3px solid #BA7517;font-size:11px;color:#633806"><b style="font-weight:600">衝突節點</b><br>兩單位都說主責 = 需要對齊</div>'
+   +'<div style="padding:7px 9px;border-radius:7px;background:#EEEDFE;border-left:3px solid #534AB7;font-size:11px;color:#3C3489"><b style="font-weight:600">系統節點</b><br>理想上應為系統 = Use Case 候選</div>'
+   +'</div>'
+   +'</div></div>';
+ }
+ if(o.type==='mbcard'){
+  h+='<div class="oc"><div class="och" style="background:#1D9E75"><span class="ocht">主管書寫卡</span><span class="ochb">個人靜默書寫 5分</span></div><div class="ocb">'
+   +'<div class="mb-card">'
+   +'<div class="mb-card-hd"><span style="font-size:12px;font-weight:600;color:#fff">主管書寫卡</span><span style="font-size:10px;color:rgba(255,255,255,0.8)">Pre-A · 各單位主管各一張</span></div>'
+   +'<div class="mb-field" style="background:#E1F5EE"><div class="mb-label" style="color:#085041">格 1　你的團隊那天早上在做什麼？</div><div style="font-size:10px;color:#085041;margin-bottom:5px">2030 年，你走進辦公室，看到你的團隊——他們正在做的事和現在完全不一樣了。你看到什麼？</div><div class="mb-line"></div><div class="mb-line" style="margin-top:16px"></div><div class="mb-eg">e.g.「他們在討論下一季供應策略，不是在追交期」「Sourcer 在看廠商風險地圖，不是在打電話催文件」</div></div>'
+   +'<div class="mb-field" style="background:#E6F1FB"><div class="mb-label" style="color:#0C447C">格 2　你最期待他們不再做什麼？</div><div style="font-size:10px;color:#0C447C;margin-bottom:5px">現在最讓你心疼的、覺得「這不應該是他們花時間的事」——一句具體的話。</div><div class="mb-line"></div><div class="mb-eg" style="color:#185FA5">e.g.「我的 Buyer 不再需要每天追廠商確認交期」「我的 Sourcer 不再靠打聽來判斷廠商風險」</div></div>'
+   +'</div>'
+   +'</div></div>';
+ }
+ if(o.type==='landscape'){
+  h+='<div class="oc"><div class="och" style="background:#1B3A6B"><span class="ocht">SCM 2030 全景圖</span><span class="ochb">Pre-A 核心產出 · 以理想為主，不討論目前狀況</span></div><div class="ocb">'
+  +'<div class="ls">'
+  +'<div class="ls-hd" style="display:flex;justify-content:space-between;align-items:center"><span>SCM 2030 全景圖（示意）</span><span style="font-size:10px;font-weight:400;color:rgba(255,255,255,0.8)">Pre-A · 以理想為主，不討論目前狀況</span></div>'
+  // North star
+  +'<div class="ls-core"><div class="ls-core-lbl">SCM 整體北極星</div>'
+  +'<div class="ls-sent">資訊自動流動，人專注判斷——每個決策都有根據</div>'
+  +'<div class="ls-sent">主動預警，問題在發生前就被看到並處理</div>'
+  +'<div class="ls-sent">供應鏈永遠有備案，危機到來時我們已有答案</div></div>'
+  // Function cards - 8 units, 2 rows of 4
+  +'<div style="margin:0 9px 4px;font-size:9px;font-weight:700;color:#b4b2a9;letter-spacing:0.05em">各單位未來角色（由各組填入）</div>'
+  +'<div style="margin:0 9px 9px;display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:6px">'
+  // Row 1
+  +'<div style="border-radius:8px;overflow:hidden;border:0.5px solid #d3d1c7"><div style="background:#1B3A6B;padding:6px 9px"><div style="font-size:11px;font-weight:700;color:#fff">SC Planning & Logistics</div><div style="font-size:9px;color:rgba(255,255,255,0.8);margin-top:1px">Anderson Cheng</div></div><div style="background:#E8EDF5;padding:5px 9px;display:grid;grid-template-columns:1fr 1fr;gap:4px;border-bottom:0.5px solid #d3d1c7"><div style="font-size:10px;color:#1B3A6B;font-weight:600">Planning<div style="font-size:9px;font-weight:400;color:#5F5E5A">Aaron Lin</div></div><div style="font-size:10px;color:#1B3A6B;font-weight:600">Logistic<div style="font-size:9px;font-weight:400;color:#5F5E5A">Kira Lin</div></div></div><div style="padding:6px 9px;background:#fff;font-size:10px;color:#b4b2a9;font-style:italic">未來角色：＿＿＿＿</div></div>'
+  +'<div style="border-radius:8px;overflow:hidden;border:0.5px solid #d3d1c7"><div style="background:#534AB7;padding:6px 9px"><div style="font-size:11px;font-weight:700;color:#fff">SC Projects & Digital</div><div style="font-size:9px;color:rgba(255,255,255,0.8);margin-top:1px">Jacky CY Liu</div></div><div style="padding:6px 9px;background:#fff;font-size:10px;color:#b4b2a9;font-style:italic;min-height:44px">未來角色：＿＿＿＿</div></div>'
+  +'<div style="border-radius:8px;overflow:hidden;border:0.5px solid #d3d1c7"><div style="background:#D85A30;padding:6px 9px"><div style="font-size:11px;font-weight:700;color:#fff">FF</div><div style="font-size:9px;color:rgba(255,255,255,0.8);margin-top:1px">Amy CY Wu</div></div><div style="padding:6px 9px;background:#fff;font-size:10px;color:#b4b2a9;font-style:italic;min-height:44px">未來角色：＿＿＿＿</div></div>'
+  +'<div style="border-radius:8px;overflow:hidden;border:0.5px solid #d3d1c7"><div style="background:#0F6E56;padding:6px 9px"><div style="font-size:11px;font-weight:700;color:#fff">After Service</div><div style="font-size:9px;color:rgba(255,255,255,0.8);margin-top:1px">YW Ou</div></div><div style="padding:6px 9px;background:#fff;font-size:10px;color:#b4b2a9;font-style:italic;min-height:44px">未來角色：＿＿＿＿</div></div>'
+  // Row 2
+  +'<div style="border-radius:8px;overflow:hidden;border:0.5px solid #d3d1c7"><div style="background:#185FA5;padding:6px 9px"><div style="font-size:11px;font-weight:700;color:#fff">Procurement</div><div style="font-size:9px;color:rgba(255,255,255,0.8);margin-top:1px">Amy H Yu</div></div><div style="background:#E6F1FB;padding:5px 9px;display:grid;grid-template-columns:1fr 1fr;gap:4px;border-bottom:0.5px solid #d3d1c7"><div style="font-size:10px;color:#0C447C;font-weight:600">Sourcer</div><div style="font-size:10px;color:#0C447C;font-weight:600">Buyer</div></div><div style="padding:6px 9px;background:#fff;font-size:10px;color:#b4b2a9;font-style:italic">未來角色：＿＿＿＿</div></div>'
+  +'<div style="border-radius:8px;overflow:hidden;border:0.5px solid #d3d1c7"><div style="background:#534AB7;padding:6px 9px"><div style="font-size:11px;font-weight:700;color:#fff">MRO</div><div style="font-size:9px;color:rgba(255,255,255,0.8);margin-top:1px">Hank Hsieh</div></div><div style="padding:6px 9px;background:#fff;font-size:10px;color:#b4b2a9;font-style:italic;min-height:44px">未來角色：＿＿＿＿</div></div>'
+  +'<div style="border-radius:8px;border:1.5px dashed #d3d1c7;padding:6px 9px;display:flex;align-items:center;justify-content:center;font-size:10px;color:#b4b2a9;font-style:italic;min-height:60px">其他單位<br>（現場補充）</div>'
+  +'<div style="border-radius:8px;border:1.5px dashed #d3d1c7;padding:6px 9px;display:flex;align-items:center;justify-content:center;font-size:10px;color:#b4b2a9;font-style:italic;min-height:60px">其他單位<br>（現場補充）</div>'
+  +'</div>'
+  // New roles
+  +'<div style="margin:0 9px 9px;border-radius:8px;border:1.5px dashed #BA7517;padding:9px 12px;background:#FAEEDA">'
+  +'<div style="font-size:10px;font-weight:700;color:#633806;margin-bottom:6px">✨ 待確認的新角色（現在不存在、但 2030 年可能需要）</div>'
+  +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:7px">'
+  +'<div style="border-radius:7px;padding:7px 9px;background:#fff;border:0.5px solid #EF9F27"><div style="font-size:11px;font-weight:600;color:#633806;margin-bottom:2px">Global Buyer</div><div style="font-size:10px;color:#854F0B;line-height:1.55">統一管理跨區域的採購策略，確保不同 site 之間的一致性，處理跨 site 的衝突與例外</div><div style="font-size:10px;color:#BA7517;margin-top:3px;font-style:italic">現在：各 site Buyer 各自處理，沒有統一標準 → 需要主管決定是否設立</div></div>'
+  +'<div style="border-radius:7px;padding:7px 9px;background:#fff;border:0.5px solid #EF9F27"><div style="font-size:11px;font-weight:600;color:#633806;margin-bottom:2px">供應鏈情報分析師</div><div style="font-size:10px;color:#854F0B;line-height:1.55">整合市場、地緣政治、廠商財務等情報，支援 Sourcer 的策略決策</div><div style="font-size:10px;color:#BA7517;margin-top:3px;font-style:italic">現在：缺口，由各 Sourcer 各自土法煉鋼 → 需要主管決定是否設立</div></div>'
+  +'</div></div>'
+  // Collaboration table - 3 columns, no current status
+  +'<div style="margin:0 9px 5px;font-size:9px;font-weight:700;color:#b4b2a9;letter-spacing:0.05em">單位間理想合作模式（由理想交接卡填入）</div>'
+  +'<div style="margin:0 9px 9px;border-radius:8px;overflow:hidden;border:0.5px solid #d3d1c7">'
+  +'<div style="display:grid;grid-template-columns:80px 1fr 90px;background:#f5f4f0">'
+  +'<div style="font-size:9px;font-weight:700;color:#73726c;padding:5px 8px;border-right:0.5px solid #d3d1c7;text-align:center">方向</div>'
+  +'<div style="font-size:9px;font-weight:700;color:#73726c;padding:5px 8px;border-right:0.5px solid #d3d1c7">理想中的合作模式</div>'
+  +'<div style="font-size:9px;font-weight:700;color:#73726c;padding:5px 8px;text-align:center">共識或問號</div>'
+  +'</div>'
+  // Row S→B
+  +'<div style="display:grid;grid-template-columns:80px 1fr 90px;border-top:0.5px solid #d3d1c7;background:#fff">'
+  +'<div style="padding:7px 8px;display:flex;align-items:center;justify-content:center;border-right:0.5px solid #d3d1c7;font-size:10px;font-weight:700;text-align:center;color:#085041;background:#E1F5EE;line-height:1.4">Sourcer<br>→ Buyer</div>'
+  +'<div style="padding:7px 9px;border-right:0.5px solid #d3d1c7"><div style="font-size:11px;font-weight:500;color:#1a1a18;margin-bottom:2px;line-height:1.5">廠商名冊＋議定價格＋替代料選項，Buyer 系統自動更新</div><div style="font-size:10px;color:#73726c;font-style:italic">Sourcer 建立名冊的當下，Buyer 不需要人工確認即可使用</div></div>'
+  +'<div style="padding:7px 8px;display:flex;align-items:center;justify-content:center;font-size:11px;text-align:center"><span style="display:inline-block;font-size:9px;padding:2px 6px;border-radius:3px;font-weight:600;background:#EEEDFE;color:#3C3489;line-height:1.4">❓ 問號<br>名冊範圍<br>還沒對齊</span></div>'
+  +'</div>'
+  // Row B→L
+  +'<div style="display:grid;grid-template-columns:80px 1fr 90px;border-top:0.5px solid #d3d1c7;background:#fff">'
+  +'<div style="padding:7px 8px;display:flex;align-items:center;justify-content:center;border-right:0.5px solid #d3d1c7;font-size:10px;font-weight:700;text-align:center;color:#0C447C;background:#E6F1FB;line-height:1.4">Buyer<br>→ Logistics</div>'
+  +'<div style="padding:7px 9px;border-right:0.5px solid #d3d1c7"><div style="font-size:11px;font-weight:500;color:#1a1a18;margin-bottom:2px;line-height:1.5">PO 確認即時同步，出貨需求提前通知，任何變動 Logistics 系統即時收到</div><div style="font-size:10px;color:#73726c;font-style:italic">Buyer 做任何採購決策，Logistics 不需要等人工通知</div></div>'
+  +'<div style="padding:7px 8px;display:flex;align-items:center;justify-content:center;font-size:11px;text-align:center"><span style="display:inline-block;font-size:9px;padding:2px 6px;border-radius:3px;font-weight:600;background:#EEEDFE;color:#3C3489;line-height:1.4">❓ 問號<br>提前幾天<br>還沒共識</span></div>'
+  +'</div>'
+  // Row L→S
+  +'<div style="display:grid;grid-template-columns:80px 1fr 90px;border-top:0.5px solid #d3d1c7;background:#fff">'
+  +'<div style="padding:7px 8px;display:flex;align-items:center;justify-content:center;border-right:0.5px solid #d3d1c7;font-size:10px;font-weight:700;text-align:center;color:#633806;background:#FAEEDA;line-height:1.4">Logistics<br>→ Sourcer</div>'
+  +'<div style="padding:7px 9px;border-right:0.5px solid #d3d1c7"><div style="font-size:11px;font-weight:500;color:#1a1a18;margin-bottom:2px;line-height:1.5">廠商物流表現數據定期回饋，交期達成率、損壞率自動納入下次選商評分</div><div style="font-size:10px;color:#73726c;font-style:italic">每季供應商健檢時，Logistics 數據不需要人工整理即可使用</div></div>'
+  +'<div style="padding:7px 8px;display:flex;align-items:center;justify-content:center;font-size:11px;text-align:center"><span style="display:inline-block;font-size:9px;padding:2px 6px;border-radius:3px;font-weight:600;background:#EEEDFE;color:#3C3489;line-height:1.4">❓ 問號<br>帶去工作坊<br>確認資料</span></div>'
+  +'</div>'
+  // Row S→L
+  +'<div style="display:grid;grid-template-columns:80px 1fr 90px;border-top:0.5px solid #d3d1c7;background:#fff">'
+  +'<div style="padding:7px 8px;display:flex;align-items:center;justify-content:center;border-right:0.5px solid #d3d1c7;font-size:10px;font-weight:700;text-align:center;color:#085041;background:#E1F5EE;line-height:1.4">Sourcer<br>→ Logistics</div>'
+  +'<div style="padding:7px 9px;border-right:0.5px solid #d3d1c7"><div style="font-size:11px;font-weight:500;color:#1a1a18;margin-bottom:2px;line-height:1.5">選商時已考慮物流成本，新廠商進名冊時同步通知 Logistics 評估運輸方案</div><div style="font-size:10px;color:#73726c;font-style:italic">廠商名冊更新時，Logistics 自動收到通知並開始評估</div></div>'
+  +'<div style="padding:7px 8px;display:flex;align-items:center;justify-content:center;font-size:11px;text-align:center"><span style="display:inline-block;font-size:9px;padding:2px 6px;border-radius:3px;font-weight:600;background:#E1F5EE;color:#085041;line-height:1.4">✅ 共識<br>雙方<br>一致</span></div>'
+  +'</div>'
+  // Row MRO
+  +'<div style="display:grid;grid-template-columns:80px 1fr 90px;border-top:0.5px solid #d3d1c7;background:#fff">'
+  +'<div style="padding:7px 8px;display:flex;align-items:center;justify-content:center;border-right:0.5px solid #d3d1c7;font-size:10px;font-weight:700;text-align:center;color:#3C3489;background:#EEEDFE;line-height:1.4">MRO<br>↔ 其他</div>'
+  +'<div style="padding:7px 9px;border-right:0.5px solid #d3d1c7"><div style="font-size:11px;font-weight:500;color:#1a1a18;margin-bottom:2px;line-height:1.5">間接採購需求由 Agent 自動整合，各部門不需要各自追採購進度</div><div style="font-size:10px;color:#73726c;font-style:italic">需求提出後，Agent 處理到到貨，人只管例外</div></div>'
+  +'<div style="padding:7px 8px;display:flex;align-items:center;justify-content:center;font-size:11px;text-align:center"><span style="display:inline-block;font-size:9px;padding:2px 6px;border-radius:3px;font-weight:600;background:#EEEDFE;color:#3C3489;line-height:1.4">❓ 問號<br>跨site統一<br>需討論</span></div>'
+  +'</div>'
+  +'</div>'
+  // Question marks
+  +'<div style="margin:0 9px 12px;border-radius:8px;border:1.5px dashed #534AB7;padding:9px 12px;background:#EEEDFE">'
+  +'<div style="font-size:10px;font-weight:700;color:#3C3489;margin-bottom:6px">❓ 今天的問號清單——每個問號帶去對應的工作坊繼續討論</div>'
+  +'<div style="display:flex;flex-direction:column;gap:4px">'
+  +'<div style="font-size:11px;color:#534AB7;line-height:1.6;display:flex;gap:6px"><span style="font-size:9px;font-weight:700;color:#534AB7;flex-shrink:0;width:14px">1</span>Sourcer → Buyer 的名冊範圍：只有名冊，還是包含議定價和替代料？→ 帶去 Sourcer + Buyer 工作坊</div>'
+  +'<div style="font-size:11px;color:#534AB7;line-height:1.6;display:flex;gap:6px"><span style="font-size:9px;font-weight:700;color:#534AB7;flex-shrink:0;width:14px">2</span>Buyer → Logistics 提前通知的時間：幾天才夠？→ 帶去 Buyer + Logistics 工作坊</div>'
+  +'<div style="font-size:11px;color:#534AB7;line-height:1.6;display:flex;gap:6px"><span style="font-size:9px;font-weight:700;color:#534AB7;flex-shrink:0;width:14px">3</span>Logistics 廠商物流數據的格式與可用性 → 帶去場次 C 與 IT 確認</div>'
+  +'<div style="font-size:11px;color:#534AB7;line-height:1.6;display:flex;gap:6px"><span style="font-size:9px;font-weight:700;color:#534AB7;flex-shrink:0;width:14px">4</span>Buyer 未來角色定義有爭議 → 帶去 Buyer 工作坊場次 A 回答</div>'
+  +'<div style="font-size:11px;color:#534AB7;line-height:1.6;display:flex;gap:6px"><span style="font-size:9px;font-weight:700;color:#534AB7;flex-shrink:0;width:14px">5</span>Global Buyer / 供應鏈情報分析師 新角色是否設立 → 需要供應鏈總監決定</div>'
+  +'</div>'
+  +'<div style="font-size:10px;color:#534AB7;margin-top:5px;font-style:italic">問號不是失敗，是最有價值的發現。Pre-A 不需要完全共識，方向夠清楚就行。</div>'
+  +'</div>'
+  +'</div>'
+  +'</div></div>';
+ }
+ if(o.type==='commit'){
+  h+='<div class="oc"><div class="och" style="background:#534AB7"><span class="ocht">主管承諾清單</span><span class="ochb">24小時內發出</span></div><div class="ocb">'
+   +'<div class="oc-desc" style="margin-bottom:8px">確認夢工廠四大單位的參與人員與開始時間。其他單位不需列入工作坊承諾。</div>'
+   +'<table class="st"><thead><tr><th>主管</th><th>單位</th><th>承諾事項</th><th>確認時間</th></tr></thead><tbody>'
+   +'<tr><td>Amy H Yu</td><td>Procurement<br><span style="font-size:10px;color:#73726c;font-weight:400">Sourcer + Buyer</span></td><td>確認 Sourcer / Buyer 工作坊參與人員名單，並決定可以開始的時間</td><td>1 週內</td></tr>'
+   +'<tr><td>Kira Lin</td><td>Logistics</td><td>確認 Logistics 工作坊參與人員名單，並決定可以開始的時間</td><td>1 週內</td></tr>'
+   +'<tr><td>Hank Hsieh</td><td>MRO</td><td>確認 MRO 工作坊參與人員名單，並決定可以開始的時間</td><td>1 週內</td></tr>'
+   +'</tbody></table>'
+   +'<div style="margin-top:8px;font-size:11px;padding:7px 10px;border-radius:6px;background:#E8EDF5;color:#1B3A6B;line-height:1.65">'
+   +'<b>啟動順序</b>：Pre-A 結束後一週內，由大主管另行召開 30 分鐘主管會議決定。參加者：'
+   +'<span style="display:inline-flex;gap:4px;flex-wrap:wrap;margin-left:5px">'
+   +'<span style="font-size:10px;padding:1px 7px;border-radius:3px;background:#1D9E75;color:#fff">Sourcer</span>'
+   +'<span style="font-size:10px;padding:1px 7px;border-radius:3px;background:#185FA5;color:#fff">Buyer</span>'
+   +'<span style="font-size:10px;padding:1px 7px;border-radius:3px;background:#BA7517;color:#fff">Logistics</span>'
+   +'<span style="font-size:10px;padding:1px 7px;border-radius:3px;background:#534AB7;color:#fff">MRO</span>'
+   +'</span>'
+   +'</div>'
+   +'</div></div>';
+ }
+ if(o.type==='mgr_brief'){
+  h+='<div class="oc"><div class="och" style="background:#888780"><span class="ocht">主管前情提要卡</span><span class="ochb">每場開始前 3 分鐘，主管填寫</span></div><div class="ocb">'
+   +'<b>是問題，不是答案——鼓勵思考，不限制方向。</b><div style="margin-top:8px" class="mb-card">'
+   +'<div class="mb-card-hd"><span style="font-size:12px;font-weight:600;color:#fff">主管前情提要卡</span><span style="font-size:10px;color:rgba(255,255,255,0.8)">填寫後開場念，3 分鐘以內</span></div>'
+   +'<div class="mb-field" style="background:#F1EFE8"><div class="mb-label">① 目前的外部環境是</div><div class="mb-line"></div><div class="mb-eg">e.g.「某個大客戶正在快速擴張，對供應能力要求會提升」「地緣政治讓某些區域的廠商選擇需要更謹慎」</div></div>'
+   +'<div class="mb-field" style="background:#E6F1FB"><div class="mb-label" style="color:#0C447C">② 你們可能不知道但值得考慮的是</div><div class="mb-line"></div><div class="mb-eg" style="color:#185FA5">e.g.「不同 site 的稽核要求不完全一樣，台灣和海外有差異」「我們有幾個重點客戶的 AVL 管理方式特殊」</div></div>'
+   +'<div class="mb-field" style="background:#E1F5EE"><div class="mb-label" style="color:#085041">③ 我希望你們在設計時多想想的一個問題是</div><div class="mb-line"></div><div class="mb-eg" style="color:#1D9E75">e.g.「如果這個系統要跨 site 使用，哪些地方需要有彈性？」（是問題，不是答案）</div></div>'
+   +'<div style="padding:6px 11px;background:#EEEDFE;font-size:10px;color:#534AB7;line-height:1.55">Facilitator 接：「謝謝。這些是背景脈絡，你們的發想可以超過這些，也可以挑戰這些。」</div>'
+   +'</div></div></div>';
+ }
+ if(o.type==='northstar'){
+  h+='<div class="og" style="grid-template-columns:1fr 1fr;gap:7px">'
+   +'<div class="oc"><div class="och" style="background:#534AB7"><span class="ocht">北極星願景（3–5句）</span><span class="ochb">貼牆全程可見</span></div><div class="ocb">'
+   +'<div class="ocb" style="padding:0;margin-bottom:7px;font-size:12px;color:#5f5e5a">狀態描述，不是功能清單。每句話全場有人點頭才算通過。以 Sourcer 為例：</div>'
+   +'<div class="ns-wrap">'
+   +'<div class="ns-item" style="border-color:#534AB7"><div class="ns-num" style="color:#534AB7">北極星句 1</div>我不再追資訊，資訊追我</div>'
+   +'<div class="ns-item" style="border-color:#1D9E75"><div class="ns-num" style="color:#1D9E75">北極星句 2</div>每一個決策，我帶著數據上桌</div>'
+   +'<div class="ns-item" style="border-color:#BA7517"><div class="ns-num" style="color:#BA7517">北極星句 3</div>供應網絡永遠有備案，危機到來時我已有答案</div>'
+   +'</div></div></div>'
+   +'<div class="oc"><div class="och" style="background:#1D9E75"><span class="ocht">角色藍圖</span><span class="ochb">每人一張，願景型</span></div><div class="ocb">'
+   +'<div class="cv-wrap"><div class="cv-row">'
+   +'<div class="cv-cell"><div class="cv-num" style="background:#1D9E75">1</div><div class="cv-q">最期待消失的工作</div><div class="cv-h">現在佔你最多時間、不應該是你做的</div><div class="cv-line"></div><div class="cv-eg">e.g. 追廠商要報價</div></div>'
+   +'<div class="cv-cell"><div class="cv-num" style="background:#185FA5">2</div><div class="cv-q">只有我能做的判斷</div><div class="cv-h">AI 整理好資料後，非你不可的決定</div><div class="cv-line"></div><div class="cv-eg">e.g. 判斷哪個廠商值得長期投資</div></div>'
+   +'<div class="cv-cell"><div class="cv-num" style="background:#BA7517">3</div><div class="cv-q">最期待新增的工作</div><div class="cv-h">省下時間後，最想把精力放哪裡</div><div class="cv-line"></div><div class="cv-eg">e.g. 主動開發新廠商</div></div>'
+   +'</div><div class="cv-foot"><div class="cv-star">★ 角色宣言</div><div class="cv-line"></div><div class="cv-eg2">e.g.「我是讓供應網絡永遠有備案的人，在問題變成危機之前就已經處理好了。」</div></div></div>'
+   +'</div></div>'
+   +'</div>';
+ }
+ if(o.type==='canvas'){
+  h+='<div class="oc"><div class="och" style="background:#1D9E75"><span class="ocht">角色藍圖</span><span class="ochb">每人一張，願景型</span></div><div class="ocb">'
+   +'<div class="cv-wrap"><div class="cv-row">'
+   +'<div class="cv-cell"><div class="cv-num" style="background:#1D9E75">1</div><div class="cv-q">最期待消失的工作</div><div class="cv-h">現在佔你最多時間、不應該是你做的</div><div class="cv-line"></div><div class="cv-eg">e.g. 追廠商要報價、拼湊市場資訊</div></div>'
+   +'<div class="cv-cell"><div class="cv-num" style="background:#185FA5">2</div><div class="cv-q">只有我能做的判斷</div><div class="cv-h">AI 整理好資料後，非你不可的決定</div><div class="cv-line"></div><div class="cv-eg">e.g. 判斷哪個廠商值得長期投資</div></div>'
+   +'<div class="cv-cell"><div class="cv-num" style="background:#BA7517">3</div><div class="cv-q">最期待新增的工作</div><div class="cv-h">省下時間後，最想把精力放哪裡</div><div class="cv-line"></div><div class="cv-eg">e.g. 主動開發有潛力的新廠商</div></div>'
+   +'</div><div class="cv-foot"><div class="cv-star">★ 角色宣言（一句話）</div><div class="cv-line"></div><div class="cv-eg2">e.g.「我是讓供應網絡永遠有備案的人，在問題變成危機之前就已經處理好了。」</div></div></div>'
+   +'</div></div>';
+ }
+ if(o.type==='compare'){
+  h+='<div class="oc"><div class="och" style="background:#1B3A6B"><span class="ocht">全景圖比對記錄</span><span class="ochb">90–120分，30分鐘討論</span></div><div class="ocb">'
+   +'<table class="st"><thead><tr><th>比對維度</th><th style="background:#E1F5EE;color:#085041">✅ Match（大聲肯定）</th><th style="background:#FAECE7;color:#993C1D">⚠️ Gap（記錄帶去場次C）</th></tr></thead><tbody>'
+   +'<tr><td>北極星方向</td><td>「資訊追我、不再追資訊」——兩邊都說了</td><td>—</td></tr>'
+   +'<tr><td>角色定義</td><td>「策略性佈局」——基層說的和主管畫的一致</td><td>—</td></tr>'
+   +'<tr><td>系統需求細節</td><td>—</td><td>基層說需要「即時財務健康度」，全景圖沒有提到 → 帶去場次C</td></tr>'
+   +'</tbody></table>'
+   +'<div class="cmp-grid">'
+   +'<div class="cmp-say" style="background:#E1F5EE;border-left:3px solid #1D9E75;color:#085041"><b style="font-style:normal">Facilitator 肯定話術</b><br>「你們沒有看過這張圖，但說的方向和主管層上週畫的幾乎一樣——這代表這個方向是真的，不是主管說了算。」</div>'
+   +'<div class="cmp-say" style="background:#E8EDF5;border-left:3px solid #1B3A6B;color:#1B3A6B"><b style="font-style:normal">主管回應話術</b><br>「我聽到你們說的，有幾個地方讓我驚訝——這是主管層沒有想到的。我想帶回去更新全景圖。」</div>'
+   +'</div>'
+   +'</div></div>';
+ }
+ if(o.type==='tc_intro'){
+  h+='<div class="oc"><div class="och" style="background:#534AB7"><span class="ocht">思考小提示卡｜兩個使用時機</span><span class="ochb">B-1 專屬工具</span></div><div class="ocb">'
+   +'<div class="tc-grid">'
+   +'<div style="border-radius:9px;padding:9px 11px;background:#FAEEDA;border-left:3px solid #BA7517"><div style="font-size:11px;font-weight:700;color:#633806;margin-bottom:3px">🕐 故事板時（15–65分）</div><div style="font-size:11px;color:#854F0B;line-height:1.6">放到每組桌上，<b>不主動介紹</b>。讓參與者自由使用。有人問 → 「想到什麼就填，沒有強制。」</div></div>'
+   +'<div style="border-radius:9px;padding:9px 11px;background:#E1F5EE;border-left:3px solid #1D9E75"><div style="font-size:11px;font-weight:700;color:#085041;margin-bottom:3px">🕐 萃取流程圖時（85–120分）</div><div style="font-size:11px;color:#0F6E56;line-height:1.6">流程圖標記完成後，<b>主動拿出來</b>，說：「現在用這張卡，逐節點確認有沒有遺漏的。」</div></div>'
+   +'</div></div></div>';
+ }
+ if(o.type==='storyboard'){
+  h+='<div class="oc"><div class="och" style="background:#185FA5"><span class="ocht">故事板 6 格（Sourcer 選商情境示意）</span><span class="ochb">三組各畫一版</span></div><div class="ocb">'
+   +'<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:5px">'
+   +'<div style="border-radius:6px;padding:7px;background:#F1EFE8;border:0.5px solid #888780"><div style="font-size:9px;font-weight:700;color:#888780;margin-bottom:2px">格 1　觸發</div><div style="font-size:11px;font-weight:500;color:#1a1a18;margin-bottom:1px">收到新料件需求</div><div style="font-size:10px;color:#73726c">PM 提出需求，Sourcer 收到</div></div>'
+   +'<div style="border-radius:6px;padding:7px;background:#FAEEDA;border:1.5px solid #BA7517"><div style="font-size:9px;font-weight:700;color:#BA7517;margin-bottom:2px">格 2 ★　資訊呈現</div><div style="font-size:11px;font-weight:500;color:#1a1a18;margin-bottom:1px">候選廠商資訊整備</div><div style="font-size:10px;color:#73726c">財務健康度、交期達成率、地緣政治風險</div></div>'
+   +'<div style="border-radius:6px;padding:7px;background:#EEEDFE;border:0.5px solid #534AB7"><div style="font-size:9px;font-weight:700;color:#534AB7;margin-bottom:2px">格 3　判斷決策 👤</div><div style="font-size:11px;font-weight:500;color:#1a1a18;margin-bottom:1px">Sourcer 判斷候選名單</div><div style="font-size:10px;color:#73726c">決定哪幾家進入評鑑</div></div>'
+   +'<div style="border-radius:6px;padding:7px;background:#EEEDFE;border:0.5px solid #534AB7"><div style="font-size:9px;font-weight:700;color:#534AB7;margin-bottom:2px">格 4　執行</div><div style="font-size:11px;font-weight:500;color:#1a1a18;margin-bottom:1px">召集評鑑會議</div><div style="font-size:10px;color:#73726c">🤖系統整備 🤝主持 🤖彙整評分</div></div>'
+   +'<div style="border-radius:6px;padding:7px;background:#E1F5EE;border:0.5px solid #1D9E75"><div style="font-size:9px;font-weight:700;color:#1D9E75;margin-bottom:2px">格 5　結果</div><div style="font-size:11px;font-weight:500;color:#1a1a18;margin-bottom:1px">建立廠商名冊</div><div style="font-size:10px;color:#73726c">BDP 代碼建立，供應備案完成</div></div>'
+   +'<div style="border-radius:6px;padding:7px;background:#E1F5EE;border:2px solid #085041"><div style="font-size:9px;font-weight:700;color:#085041;margin-bottom:2px">格 6 ★★　感受/價值</div><div style="font-size:11px;font-weight:500;color:#085041;margin-bottom:1px">「我用數據做選商」</div><div style="font-size:10px;color:#085041">供應網絡有備案，不怕廠商出問題</div></div>'
+   +'</div></div></div>';
+ }
+ if(o.type==='flowmap'){
+  h+='<div class="oc"><div class="och" style="background:#1D9E75"><span class="ocht">未來流程圖（含思考小提示卡四維度）</span><span class="ochb">核心產出</span></div><div class="ocb">'
+   +'<div class="fn-mini">'
+   +'<div class="fn-box" style="background:#F1EFE8;color:#2C2C2A">收到料件需求</div><span class="fn-arr">→</span>'
+   +'<div class="fn-box" style="background:#FAEEDA;color:#633806">候選廠商整備 🤝</div><span class="fn-arr">→</span>'
+   +'<div class="fn-box" style="background:#EEEDFE;color:#3C3489">判斷候選名單 👤</div><span class="fn-arr">→</span>'
+   +'<div class="fn-box" style="background:#EEEDFE;color:#3C3489">召集評鑑會議 👤</div><span class="fn-arr">→</span>'
+   +'<div class="fn-box" style="background:#EEEDFE;color:#3C3489">判斷合格與否 👤</div><span class="fn-arr">→</span>'
+   +'<div class="fn-box" style="background:#E1F5EE;color:#085041">建立廠商名冊 🤖</div>'
+   +'</div>'
+   +'<table class="st"><thead><tr><th>節點</th><th>🤖🤝👤</th><th>📊 資訊</th><th>👥 人員</th><th>📋 稽核</th><th>⚡ 例外</th></tr></thead><tbody>'
+   +'<tr><td>候選廠商整備</td><td>🤝 AI建議</td><td>財務、交期、風險</td><td>Sourcer</td><td>評鑑辦法規範</td><td>客戶指定廠商</td></tr>'
+   +'<tr><td>判斷候選名單</td><td>👤 Sourcer</td><td>候選廠商比較</td><td>Sourcer</td><td>—</td><td>—</td></tr>'
+   +'<tr><td>召集評鑑會議</td><td>👤 Sourcer 主持</td><td>評鑑標準、問卷</td><td>PM、RD、品質部</td><td>結果需存檔</td><td>關鍵人員無法出席</td></tr>'
+   +'<tr><td>判斷合格與否</td><td>👤 Sourcer</td><td>各部門評分彙整</td><td>Sourcer</td><td>規定複評次數</td><td>評分有分歧</td></tr>'
+   +'<tr><td>建立廠商名冊</td><td>🤖 自動</td><td>評鑑結果、廠商資料</td><td>Sourcer 確認</td><td>BDP 系統記錄</td><td>—</td></tr>'
+   +'</tbody></table>'
+   +'<div style="margin-top:7px;font-size:10px;padding:5px 8px;border-radius:5px;background:#EEEDFE;color:#534AB7">思考小提示卡讓流程圖多了兩欄：📋 稽核需要 + ⚡ 例外，這是 Facilitator 自己不會問到的問題</div>'
+   +'</div></div>';
+   h+='<div class="oc" style="margin-top:7px"><div class="och" style="background:#534AB7"><span class="ocht">思考小提示卡（四個維度）</span><span class="ochb">萃取流程圖時逐節點對照</span></div><div class="ocb">'
+   +'<div class="tc-grid">'
+   +'<div class="tc-cell"><div class="tc-head">👤 角色與權限</div><div class="tc-items">· 這個動作誰能做？誰有權限？<br>· 需要誰批准或確認？<br>· 有金額或風險門檻需要升級嗎？</div><div class="tc-note" style="background:#F1EFE8;color:#5F5E5A">呼應前情提要：「主管提到各 site 不同，這個節點的權限一樣嗎？」</div></div>'
+   +'<div class="tc-cell"><div class="tc-head">📋 稽核與合規</div><div class="tc-items">· 這步需要被記錄或留存嗎？<br>· 有稽核辦法規範這一步嗎？<br>· 理想中稽核流程是什麼樣子？</div><div class="tc-note" style="background:#E1F5EE;color:#085041">稽核辦法是起點不是天花板——理想流程可以比現在更好</div></div>'
+   +'<div class="tc-cell"><div class="tc-head">📊 資訊與資料</div><div class="tc-items">· 做這個決定需要什麼資訊？<br>· 只寫類型，不討論來源和格式<br>· 誰能看？有存取限制嗎？</div><div class="tc-note" style="background:#E6F1FB;color:#0C447C">這裡的答案直接進入 B-2 的資料需求清單</div></div>'
+   +'<div class="tc-cell"><div class="tc-head">⚡ 例外與突發</div><div class="tc-items">· 這一步最常遇到什麼例外？<br>· 例外時誰來處理？怎麼處理？<br>· 標 ⚡ 記下來，主流程畫完再回來</div><div class="tc-note" style="background:#FAECE7;color:#993C1D">例外不展開討論，先標記，場次C 待討論區處理</div></div>'
+   +'</div></div></div>';
+ }
+ if(o.type==='datareq'){
+  h+='<div class="oc"><div class="och" style="background:#BA7517"><span class="ocht">資料需求清單（三欄）</span><span class="ochb">輸入場次C</span></div><div class="ocb">'
+   +'<div class="ocb" style="padding:0;font-size:12px;color:#5f5e5a;margin-bottom:7px">只填三欄，不問現況。場次C 才問「現在有沒有」。以 Sourcer 為例：</div>'
+   +'<table class="st"><thead><tr><th>資訊名稱</th><th>來源猜測</th><th>需要的原因（做什麼決定用）</th></tr></thead><tbody>'
+   +'<tr><td>候選廠商財務健康度</td><td>不知道</td><td>選商時判斷廠商斷供風險</td></tr>'
+   +'<tr><td>交期達成率</td><td>可能在 ERP</td><td>評鑑會議前判斷供料穩定性</td></tr>'
+   +'<tr><td>市場成交價分布</td><td>不知道</td><td>議價時判斷報價是否合理</td></tr>'
+   +'<tr><td>各部門評鑑評分</td><td>Email 手動彙整</td><td>召集評鑑會議後自動彙整結果</td></tr>'
+   +'<tr><td>廠商供應風險預警</td><td>不知道</td><td>主動發現問題，不是等廠商告知</td></tr>'
+   +'</tbody></table></div></div>';
+ }
+ if(o.type==='gapmap'){
+  h+='<div class="oc"><div class="och" style="background:#D85A30"><span class="ocht">落差地圖</span><span class="ochb">流程圖＋🔴🟡🟢標記</span></div><div class="ocb">'
+   +'<div class="gm"><div class="gm-hd"><div>流程節點</div><div>🔴 紅燈數</div><div>🟡 黃燈數</div><div>🟢 綠燈數</div></div>'
+   +'<div class="gm-row" style="background:#FAECE7"><div>候選廠商資訊整備</div><div style="color:#C0392B;font-weight:700">●●●</div><div></div><div></div></div>'
+   +'<div class="gm-row"><div>判斷候選名單</div><div style="color:#C0392B">●</div><div style="color:#BA7517">●●</div><div></div></div>'
+   +'<div class="gm-row"><div>召集評鑑會議</div><div></div><div style="color:#BA7517">●●●</div><div></div></div>'
+   +'<div class="gm-row"><div>判斷合格與否</div><div></div><div style="color:#BA7517">●</div><div style="color:#1D9E75">●●</div></div>'
+   +'<div class="gm-row"><div>建立廠商名冊</div><div></div><div></div><div style="color:#1D9E75">●●●</div></div>'
+   +'</div>'
+   +'<div style="margin-top:7px;font-size:11px;color:#993C1D;background:#FAECE7;padding:5px 9px;border-radius:6px">🔴 最多的節點 = 第二階段規格工廠的優先討論對象</div>'
+   +'</div></div>';
+ }
+ if(o.type==='backcasting'){
+  h+='<div class="oc"><div class="och" style="background:#1D9E75"><span class="ocht">Backcasting 行動路徑</span><span class="ochb">核心產出，來自北極星不是障礙</span></div><div class="ocb">'
+   +'<div class="bc-rows">'
+   +'<div class="bc-row" style="background:#E1F5EE"><div class="bc-t" style="color:#085041">3 年後</div><div class="bc-b"><div class="bc-title">供應商情報平台完整落地，Sourcer 聚焦策略佈局</div><div class="bc-items">· 選商決策完全數據化<br>· 市場議價有基準<br>· 供應網絡永遠有備案<br>· 定期健檢自動化</div></div></div>'
+   +'<div class="bc-row" style="background:#FAEEDA"><div class="bc-t" style="color:#633806">1 年後</div><div class="bc-b"><div class="bc-title">一個 Pilot 品類的選商流程跑通</div><div class="bc-items">· Pilot 品類選商系統上線<br>· 廠商資料標準化完成<br>· 市場情報資料來源確認</div></div></div>'
+   +'<div class="bc-row" style="background:#FAECE7"><div class="bc-t" style="color:#993C1D">3 個月後</div><div class="bc-b"><div class="bc-title">需求確認、IT 對齊、選定 Pilot 品類</div><div class="bc-items">· 完成資料需求清單優先排序<br>· 選定 Pilot 品類<br>· 統一評鑑評分標準草案</div></div></div>'
+   +'</div></div></div>';
+ }
+ if(o.type==='actions'){
+  h+='<div class="oc"><div class="och" style="background:#BA7517"><span class="ocht">行動清單（含負責人）</span><span class="ochb">當天發出</span></div><div class="ocb">'
+   +'<div class="ai-items">'
+   +'<div class="ai"><div class="ai-t">完成資料需求清單優先排序，與 IT 開需求對齊會議</div><div class="ai-meta"><div class="ai-mc"><div class="ai-ml">負責人</div><div class="ai-mv">Amy H</div></div><div class="ai-mc"><div class="ai-ml">完成時間</div><div class="ai-mv">4 週內</div></div><div class="ai-mc"><div class="ai-ml">第一步（下週一前）</div><div class="ai-mv">找 IT 窗口確認會議時間</div></div></div></div>'
+   +'<div class="ai"><div class="ai-t">選定 Pilot 品類，定義新選商流程 SOP 草案</div><div class="ai-meta"><div class="ai-mc"><div class="ai-ml">負責人</div><div class="ai-mv">Stanley</div></div><div class="ai-mc"><div class="ai-ml">完成時間</div><div class="ai-mv">6 週內</div></div><div class="ai-mc"><div class="ai-ml">第一步（下週一前）</div><div class="ai-mv">與 PM/RD 討論哪個品類最適合</div></div></div></div>'
+   +'</div></div></div>';
+ }
+ if(o.type==='it_input'){
+  h+='<div class="oc"><div class="och" style="background:#185FA5"><span class="ocht">IT 可行性輸入（藍色標記）</span><span class="ochb">35–50分，只說障礙</span></div><div class="ocb">'
+   +'<div style="font-size:12px;color:var(--color-text-secondary);margin-bottom:9px;line-height:1.65">IT 代表用<b>藍色便利貼</b>標記技術障礙，業務單位原本的 🔴🟡🟢 保持不動。兩套標記並存，代表兩種維度的難度。</div>'
+   +'<table class="st"><thead><tr><th>障礙類型</th><th>說明</th><th>對 QW/LH/MS 的影響</th></tr></thead><tbody>'
+   +'<tr><td style="color:#185FA5;font-weight:600">現有系統限制</td><td>SAP 或其他現有系統的架構做不到，但技術上可以新建系統解決</td><td>通常是 Lighthouse（需要串接時間）</td></tr>'
+   +'<tr><td style="color:#993C1D;font-weight:600">資料根本不存在</td><td>這個資訊現在沒有人在收集，需要先建立資料來源</td><td>通常是 Moonshot（先建資料再談功能）</td></tr>'
+   +'<tr><td style="color:#085041;font-weight:600">障礙很小</td><td>技術上可行，只需要配置或小幅開發</td><td>Quick Wins 候選</td></tr>'
+   +'</tbody></table>'
+   +'<div style="margin-top:9px;display:grid;grid-template-columns:1fr 1fr;gap:7px">'
+   +'<div style="padding:8px 11px;border-radius:8px;background:#FAECE7;border-left:3px solid #D85A30;font-size:11px;color:#993C1D;line-height:1.65"><b>如果 IT 說「這個完全不可行」</b><br>追問：「是現有系統不行，還是技術上根本不存在？」——前者有繞過的可能，後者才是真正的 Moonshot。</div>'
+   +'<div style="padding:8px 11px;border-radius:8px;background:#E6F1FB;border-left:3px solid #185FA5;font-size:11px;color:#0C447C;line-height:1.65"><b>IT 的角色邊界</b><br>說明障礙在哪裡，不評估要不要做。做不做是業務單位的決定。IT 的輸入是原料，不是結論。</div>'
+   +'</div></div></div>';
+ }
+ if(o.type==='qwlhms'){
+  h+='<div class="oc"><div class="och" style="background:#BA7517"><span class="ocht">Quick Wins / Lighthouse / Moonshot 分類矩陣</span><span class="ochb">85–115分 · 大方向版，細節留給規格工廠</span></div><div class="ocb">'
+   // Matrix
+   +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px">'
+   +'<div style="border-radius:9px;padding:9px 12px;background:#E1F5EE;border:1.5px solid #1D9E75">'
+   +'<div style="font-size:10px;font-weight:700;padding:2px 8px;border-radius:4px;background:#1D9E75;color:#fff;display:inline-block;margin-bottom:5px">Quick Wins</div>'
+   +'<div style="font-size:11px;font-weight:500;color:var(--color-text-primary);margin-bottom:3px">影響力高 × 3個月內可做到</div>'
+   +'<div style="font-size:10px;padding:3px 6px;border-radius:4px;background:#E1F5EE;color:#085041;margin-bottom:4px">訊號：🟢 綠燈節點 + IT 說障礙少</div>'
+   +'<div style="font-size:10px;color:var(--color-text-tertiary);font-style:italic">e.g. 廠商交期達成率自動整合<br>PO 狀態即時追蹤<br>MRO 標準耗材自動下單</div>'
+   +'</div>'
+   +'<div style="border-radius:9px;padding:9px 12px;background:#E6F1FB;border:1.5px solid #185FA5">'
+   +'<div style="font-size:10px;font-weight:700;padding:2px 8px;border-radius:4px;background:#185FA5;color:#fff;display:inline-block;margin-bottom:5px">Lighthouse</div>'
+   +'<div style="font-size:11px;font-weight:500;color:var(--color-text-primary);margin-bottom:3px">影響力高 × 需要 6個月–1年</div>'
+   +'<div style="font-size:10px;padding:3px 6px;border-radius:4px;background:#E6F1FB;color:#0C447C;margin-bottom:4px">訊號：🟡 黃燈節點 + IT 說需要串接</div>'
+   +'<div style="font-size:10px;color:var(--color-text-tertiary);font-style:italic">e.g. 廠商財務健康度整合<br>全球物流成本可視化<br>E2E 訂單狀態看板</div>'
+   +'</div>'
+   +'<div style="border-radius:9px;padding:9px 12px;background:#FAECE7;border:1.5px solid #D85A30">'
+   +'<div style="font-size:10px;font-weight:700;padding:2px 8px;border-radius:4px;background:#D85A30;color:#fff;display:inline-block;margin-bottom:5px">Moonshot</div>'
+   +'<div style="font-size:11px;font-weight:500;color:var(--color-text-primary);margin-bottom:3px">影響力極高 × 3年以上</div>'
+   +'<div style="font-size:10px;padding:3px 6px;border-radius:4px;background:#FAECE7;color:#993C1D;margin-bottom:4px">訊號：🔴 紅燈節點 + IT 說資料不存在</div>'
+   +'<div style="font-size:10px;color:var(--color-text-tertiary);font-style:italic">e.g. 供應商風險 AI 預警<br>採購衝突自動判斷建議<br>地緣政治風險即時感知</div>'
+   +'</div>'
+   +'<div style="border-radius:9px;padding:9px 12px;background:var(--color-background-secondary);border:1.5px solid var(--color-border-secondary)">'
+   +'<div style="font-size:10px;font-weight:700;padding:2px 8px;border-radius:4px;background:var(--color-border-secondary);color:var(--color-text-secondary);display:inline-block;margin-bottom:5px">基礎建設</div>'
+   +'<div style="font-size:11px;font-weight:500;color:var(--color-text-primary);margin-bottom:3px">影響力中等 × 是其他的前提</div>'
+   +'<div style="font-size:10px;padding:3px 6px;border-radius:4px;background:var(--color-background-tertiary);color:var(--color-text-secondary);margin-bottom:4px">讓其他 Use Case 能跑起來的底層</div>'
+   +'<div style="font-size:10px;color:var(--color-text-tertiary);font-style:italic">e.g. 廠商資料標準化<br>IT 系統整合底層</div>'
+   +'</div>'
+   +'</div>'
+   // Boundary with spec factory
+   +'<div style="border-radius:9px;border:1.5px solid var(--color-border-secondary);overflow:hidden">'
+   +'<div style="background:#1B3A6B;padding:7px 12px;font-size:11px;font-weight:600;color:#fff">夢工廠 vs 規格工廠的分工</div>'
+   +'<div style="display:grid;grid-template-columns:1fr 1px 1fr">'
+   +'<div style="padding:10px 12px;background:#E8EDF5">'
+   +'<div style="font-size:11px;font-weight:600;color:#1B3A6B;margin-bottom:6px">夢工廠場次C 今天做到的</div>'
+   +'<div style="font-size:11px;color:#1B3A6B;line-height:1.75">'
+   +'✅ Use Case 叫什麼名字<br>'
+   +'✅ 屬於 QW / LH / MS 哪個象限<br>'
+   +'✅ 大概在哪個時間層<br>'
+   +'✅ 影響力高不高<br>'
+   +'✅ 可行性大概怎樣（方向感）'
+   +'</div></div>'
+   +'<div style="background:var(--color-border-tertiary)"></div>'
+   +'<div style="padding:10px 12px;background:#FAEEDA">'
+   +'<div style="font-size:11px;font-weight:600;color:#633806;margin-bottom:6px">規格工廠第二階段才做的</div>'
+   +'<div style="font-size:11px;color:#633806;line-height:1.75">'
+   +'🔜 技術上怎麼做（SIOC）<br>'
+   +'🔜 成功的指標怎麼定義<br>'
+   +'🔜 資料來源規格<br>'
+   +'🔜 系統需求文件<br>'
+   +'🔜 成本與時程估算'
+   +'</div></div>'
+   +'</div>'
+   +'<div style="padding:7px 12px;background:var(--color-background-secondary);font-size:11px;color:var(--color-text-secondary);border-top:0.5px solid var(--color-border-tertiary);line-height:1.6">'
+   +'⚠️ 夢工廠過早討論 Use Case 細節會觸發<b>功能固著</b>（Duncker 1945）——讓人想「現有系統能不能做到」而不是「理想上需要什麼」。細節留給規格工廠，順序不能倒。'
+   +'</div></div>'
+   +'</div></div>';
+ }
+ h+='</div>';
+ return h;
+}
+
+/* ═══════════════════════════════════════════════
+   UNIT CARD HELPER
+═══════════════════════════════════════════════ */
+function unitCard(color,name,contact,proposition,tag,sessions,robotMeaning){
+ var lighten={
+  '#185FA5':'#E6F1FB','#1D9E75':'#E1F5EE',
+  '#BA7517':'#FAEEDA','#534AB7':'#EEEDFE'
+ };
+ var bg=lighten[color]||'#f5f4f0';
+ var rows=sessions.map(function(s){
+  return'<tr><td style="font-weight:600;color:'+color+';white-space:nowrap;font-size:10px">'+s[0]+'</td>'
+   +'<td style="font-size:11px;color:var(--color-text-secondary);line-height:1.55">'+s[1]+'</td></tr>';
+ }).join('');
+ return'<div style="border-radius:11px;overflow:hidden;border:1.5px solid '+color+'">'
+  +'<div style="background:'+color+';padding:10px 13px">'
+  +'<div style="font-size:15px;font-weight:700;color:#fff;margin-bottom:3px">'+name+'</div>'
+  +'<div style="font-size:10px;color:rgba(255,255,255,0.85);margin-bottom:7px">'+contact+'</div>'
+  +'<div style="font-size:11px;color:rgba(255,255,255,0.95);line-height:1.5;margin-bottom:7px"><b style="font-size:10px;font-weight:700;opacity:0.8">命題</b><br>'+proposition+'</div>'
+  +'<div style="display:inline-block;font-size:10px;font-weight:700;padding:3px 9px;border-radius:4px;background:rgba(255,255,255,0.2);color:#fff">'+tag+'</div>'
+  +'</div>'
+  +'<div style="background:'+bg+';padding:0">'
+  +'<table style="width:100%;border-collapse:collapse">'
+  +'<thead><tr><th style="font-size:9px;font-weight:700;color:'+color+';padding:5px 10px;text-align:left;border-bottom:0.5px solid rgba(0,0,0,0.08);width:60px">場次</th>'
+  +'<th style="font-size:9px;font-weight:700;color:'+color+';padding:5px 10px;text-align:left;border-bottom:0.5px solid rgba(0,0,0,0.08)">設計重點</th></tr></thead>'
+  +'<tbody>'+rows+'</tbody></table>'
+  +'</div>'
+  +'<div style="padding:7px 12px;background:#fff;border-top:0.5px solid var(--color-border-tertiary);font-size:10px;color:var(--color-text-tertiary)">'+robotMeaning+'</div>'
+  +'</div>';
+}
+
+/* ═══════════════════════════════════════════════
+   RENDER SESSIONS
+═══════════════════════════════════════════════ */
+var nav=document.getElementById('nav');
+var cont=document.getElementById('cont');
+SESS.forEach(function(s,si){
+ var btn=document.createElement('button');
+ btn.className='tn'+(si===0?' on':'');
+ btn.textContent=s.label;
+ if(si===0){btn.style.background=s.color;btn.style.color='#fff';}
+ btn.onclick=function(){
+  document.querySelectorAll('.tn').forEach(function(x,j){
+   x.classList.toggle('on',j===si);
+   x.style.background=j===si?SESS[j].color:'';
+   x.style.color=j===si?'#fff':'';
+  });
+  document.querySelectorAll('.panel').forEach(function(x,j){x.classList.toggle('on',j===si);});
+ };
+ nav.appendChild(btn);
+
+ var panel=document.createElement('div');
+ panel.className='panel'+(si===0?' on':'');
+
+ if(s.id==='units'){
+  var upanel='<h2 style="font-size:16px;font-weight:600;margin-bottom:4px">四大單位命題總覽</h2>'
+   +'<p style="font-size:12px;color:var(--color-text-secondary);margin-bottom:16px">相同架構 × 不同命題 × 不同核心挑戰</p>'
+   +'<div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:10px;margin-bottom:18px">'
+
+  // BUYER
+  +unitCard('#185FA5','BUYER','Amy H / Yoyo',
+    '當 FCST/PO 全自動化<br>Buyer 的核心價值是什麼？',
+    '角色重新定義',
+    [['場次A','前提引導 20 分（認知失調理論）讓 Buyer 自己說出哪些可以自動化'],
+     ['場次B-1','2030 年一天的工作情境，格 6 說不出來 = 設計不到位'],
+     ['場次B-2','AI 助理介面草圖，「等你決定的事」區塊最關鍵'],
+     ['場次C','人機協作契約（你給系統什麼？系統給你什麼保證？）'],
+     ['北極星方向','執行者 → 採購衝突的解決者']],
+    '👤 = Buyer 衝突解決節點')
+
+  // SOURCER
+  +unitCard('#1D9E75','SOURCER','Amy H / Stanley',
+    '掌握完整供應商情報<br>策略性佈局供應網絡<br>你的系統長什麼樣？',
+    '系統設計＋驗證',
+    [['場次A','主軸投票（選商/議價/定期健檢三個主軸）'],
+     ['場次B-1','先挖後驗證：前 60 分鐘不出現 AVAG 概念圖'],
+     ['場次B-2','AVAG 四大區塊細化，加入前半場發現的缺口'],
+     ['場次C','資訊定義三層次討論，缺口清單留給規格工廠'],
+     ['北極星方向','供應商情報全可視，選商決策帶數據上桌']],
+    '🤝 = Sourcer 判斷時機')
+
+  // LOGISTICS
+  +unitCard('#BA7517','LOGISTICS','Kira Lin',
+    '全球物流管理<br>（詢報價管理、物流成本可視化、貿易合規資料庫、物流 KPI、智慧追蹤與預警）',
+    '系統全新發想',
+    [['場次A','五大面向優先級投票，決定故事板主軸'],
+     ['場次B-1','一批貨從出發到到廠的完整旅程情境'],
+     ['場次B-2','資訊統一入口設計，8 家貨代一個畫面'],
+     ['場次C','四面向優先順序，哪個先解決（影響大＋阻力小）'],
+     ['北極星方向','全球一眼掌握，從救火者變成預警者']],
+    '🤖 = 自動化優先項目')
+
+  // MRO
+  +unitCard('#534AB7','MRO','Hank Hsieh / Lia',
+    'MRO 的核心價值為何？<br>如何掌握供應商情報？<br>Agent 能幫我們做什麼？',
+    '系統全新發想',
+    [['場次A','E2E 邊界對齊 20 分——「需求發生」到「採購完成」每個人理解不同'],
+     ['場次B-1','Agent 功能故事板，🤖 節點 = Agent 功能清單'],
+     ['場次B-2','Agent 雙視角草圖（需求方員工 + 管理方主管）'],
+     ['場次C','MVP 範圍正式確認，先做哪個品類、哪個功能節點'],
+     ['北極星方向','例行採購 90% 自動化，人管例外']],
+    '🤖 = Agent 功能清單')
+
+  +'</div>'
+  // Bottom note
+  +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:9px">'
+  +'<div style="border-radius:9px;padding:10px 13px;background:#E8EDF5;border-left:3px solid #1B3A6B;font-size:12px;color:#1B3A6B;line-height:1.7"><b>共同設計原則</b><br>思考小提示卡（B-1）、Backcasting（C）、魔法棒第二次（C 必做）、IT 在場次C 落差校準後才說話——四個單位全部相同。</div>'
+  +'<div style="border-radius:9px;padding:10px 13px;background:#FAEEDA;border-left:3px solid #BA7517;font-size:12px;color:#633806;line-height:1.7"><b>SIOC 使用時機</b><br>SIOC（Supplier / Input / Output / Customer）是規格定義工具，屬於第二階段規格工廠。夢工廠過早使用會觸發功能固著，讓人想現況而不是理想。</div>'
+  +'</div>';
+  panel.innerHTML=upanel;
+  cont.appendChild(panel);return;
+ }
+
+ var html='<div class="sess-hd" style="background:'+s.color+'"><div><h2>'+s.label+'</h2><p>'+s.sub+'</p>'
+  +(s.chips.length?'<div class="chips">'+s.chips.map(function(c){return'<span class="chip">'+c+'</span>';}).join('')+'</div>':'')
+  +'</div></div>';
+ if(s.tl.length){
+  html+='<div class="tl">'+s.tl.map(function(t){return'<div class="tls" style="background:'+t.bg+'"><div class="tls-t" style="color:'+t.fc+'">'+t.t+'</div><div class="tls-l" style="color:'+t.fc+'">'+t.l+'</div></div>';}).join('')+'</div>';
+ }
+ s.phases.forEach(function(p,pi){
+  var pid='p_'+si+'_'+pi;
+  var says=p.says.map(function(q){return'<p>'+q+'</p>';}).join('');
+  var tips=p.tips.map(function(t){return'<div class="tip">'+t+'</div>';}).join('');
+  var warn=p.warn?'<div class="warn">'+p.warn+'</div>':'';
+  var out=renderOut(p.out,s.color);
+  html+='<div class="pc" id="'+pid+'">'
+   +'<div class="pc-hd" onclick="togP(\''+pid+'\')">'
+   +'<span class="pbadge" style="background:'+p.bb+';color:'+p.bf+'">'+p.time+'</span>'
+   +'<span class="ptitle">'+p.title+'</span>'
+   +(p.sub?'<span class="psub">'+p.sub+'</span>':'')
+   +'<span class="pchev">▼</span>'
+   +'</div>'
+   +'<div class="pb"><div class="say" style="border-color:'+p.bc+'">'+says+'</div>'
+   +'<div class="tips">'+tips+'</div>'+warn+out
+   +'</div></div>';
+ });
+ panel.innerHTML=html;
+ cont.appendChild(panel);
+});
+
+/* ═══════════════════════════════════════════════
+   RENDER PREP PAGE
+═══════════════════════════════════════════════ */
+var prepBtn=document.createElement('button');
+prepBtn.className='tn';
+prepBtn.textContent='📋 準備清單';
+var prepIdx=SESS.length;
+prepBtn.onclick=function(){
+ document.querySelectorAll('.tn').forEach(function(x,j){
+  x.classList.toggle('on',j===prepIdx);
+  x.style.background=j===prepIdx?'#1B3A6B':'';
+  x.style.color=j===prepIdx?'#fff':'';
+ });
+ document.querySelectorAll('.panel').forEach(function(x,j){x.classList.toggle('on',j===prepIdx);});
+};
+nav.appendChild(prepBtn);
+
+var prepPanel=document.createElement('div');
+prepPanel.className='panel';
+var prepHtml='<h2 style="font-size:16px;font-weight:600;margin-bottom:14px">各場次準備清單</h2>';
+PREP.forEach(function(p){
+ // outputs table
+ var outRows=p.outputs.map(function(o){
+  return'<tr>'
+   +'<td style="font-weight:600;color:var(--color-text-primary);font-size:12px;white-space:nowrap;vertical-align:top;padding:6px 9px">'+o.name+'</td>'
+   +'<td style="font-size:11px;color:var(--color-text-secondary);line-height:1.6;padding:6px 9px">'+o.desc+'</td>'
+   +'<td style="padding:6px 9px;white-space:nowrap;vertical-align:top"><span style="font-size:9px;font-weight:700;padding:2px 6px;border-radius:3px;background:'+p.color+';color:#fff">'+o.badge+'</span></td>'
+   +'</tr>';
+ }).join('');
+ // prep checklist
+ var prepRows=p.prep.map(function(r,ri){
+  return'<tr>'
+   +'<td style="padding:5px 9px;font-size:11px;color:var(--color-text-secondary);line-height:1.55" colspan="2">'
+   +'<div style="display:flex;gap:7px;align-items:baseline">'
+   +'<span style="font-size:13px;color:#d3d1c7;flex-shrink:0">☐</span>'
+   +r.item
+   +'</div></td></tr>';
+ }).join('');
+ // materials table
+ var catColors={'文件':'#E6F1FB','耗材':'#E1F5EE','設備':'#FAEEDA','影音':'#EEEDFE'};
+ var catText={'文件':'#0C447C','耗材':'#085041','設備':'#633806','影音':'#3C3489'};
+ var matRows=p.materials.map(function(m){
+  var bg=catColors[m.category]||'#F1EFE8';
+  var fc=catText[m.category]||'#5F5E5A';
+  return'<tr>'
+   +'<td style="padding:5px 9px;font-size:11px;color:var(--color-text-secondary);line-height:1.55">'+m.item+'</td>'
+   +'<td style="padding:5px 9px;white-space:nowrap"><span style="font-size:9px;font-weight:700;padding:1px 6px;border-radius:3px;background:'+bg+';color:'+fc+'">'+m.category+'</span></td>'
+   +'</tr>';
+ }).join('');
+
+ prepHtml+='<div class="prep-sess">'
+  // header
+  +'<div class="prep-hd" style="background:'+p.color+'"><div class="prep-hd-icon">📌</div><div class="prep-hd-info"><h3>'+p.label+'</h3><p>'+p.sub+'</p></div></div>'
+  +'<div class="prep-grid">'
+  // col 1: outputs
+  +'<div class="prep-col"><div class="prep-col-hd" style="background:'+p.color+';color:#fff">產出（應該長什麼樣子）</div>'
+  +'<div style="padding:0;background:var(--color-background-primary)">'
+  +'<table style="width:100%;border-collapse:collapse">'
+  +'<thead><tr><th style="font-size:9px;font-weight:700;color:var(--color-text-tertiary);padding:4px 9px;text-align:left;border-bottom:0.5px solid var(--color-border-tertiary);background:var(--color-background-secondary)">產出名稱</th><th style="font-size:9px;font-weight:700;color:var(--color-text-tertiary);padding:4px 9px;text-align:left;border-bottom:0.5px solid var(--color-border-tertiary);background:var(--color-background-secondary)">長相說明</th><th style="background:var(--color-background-secondary)"></th></tr></thead>'
+  +'<tbody>'+outRows+'</tbody></table></div></div>'
+  // col 2: prep
+  +'<div class="prep-col"><div class="prep-col-hd" style="background:#1B3A6B;color:#fff">前置作業（工作坊前要完成）</div>'
+  +'<div style="padding:0;background:var(--color-background-primary)">'
+  +'<table style="width:100%;border-collapse:collapse"><tbody>'+prepRows+'</tbody></table></div></div>'
+  // col 3: materials
+  +'<div class="prep-col"><div class="prep-col-hd" style="background:#444441;color:#fff">素材清單</div>'
+  +'<div style="padding:0;background:var(--color-background-primary)">'
+  +'<table style="width:100%;border-collapse:collapse">'
+  +'<thead><tr><th style="font-size:9px;font-weight:700;color:var(--color-text-tertiary);padding:4px 9px;text-align:left;border-bottom:0.5px solid var(--color-border-tertiary);background:var(--color-background-secondary)">素材</th><th style="font-size:9px;font-weight:700;color:var(--color-text-tertiary);padding:4px 9px;background:var(--color-background-secondary)">類型</th></tr></thead>'
+  +'<tbody>'+matRows+'</tbody></table></div></div>'
+  +'</div></div>';
+});
+prepPanel.innerHTML=prepHtml;
+cont.appendChild(prepPanel);
+
+function togP(id){
+ var el=document.getElementById(id);
+ var prefix=id.substring(0,id.lastIndexOf('_'));
+ var op=el.classList.contains('op');
+ document.querySelectorAll('[id^="'+prefix+'_"]').forEach(function(x){x.classList.remove('op');});
+ if(!op)el.classList.add('op');
+}
+</script>
+</body>
+</html>
